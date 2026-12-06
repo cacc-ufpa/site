@@ -129,13 +129,16 @@ Modelo: `content/recursos/modelo.md.example`.
 - `title` (nome do recurso), `type` (Curso, Vídeo, Artigo, Ferramenta, Repositório, Prática, Trilha), `author` (opcional), `category`, `description`, `url`, `image`.
 - Categorias válidas para os filtros atuais (use **exatamente** a grafia):
   1. Introdução à Computação
-  2. Algoritmos e Estruturas de Dados
-  3. Desenvolvimento Web
-  4. Inteligência Artificial
-  5. Redes de Computadores
-  6. Cibersegurança
-  7. Sistemas Operacionais
-  8. Matemática e Computação
+  2. Programação
+  3. Algoritmos e Estruturas de Dados
+  4. Desenvolvimento Web
+  5. Inteligência Artificial
+  6. Redes de Computadores
+  7. Cibersegurança
+  8. Sistemas Operacionais
+  9. Matemática
+  10. Ferramentas
+  11. Diversos
 - Cursos, laboratórios e plataformas aparecem na seção **Recursos de Aprendizagem** de `/vida-academica`, com filtro por categoria.
 - Os cards são links para `url`. O corpo Markdown **não é utilizado**, portanto descreva brevemente em `description`.
 - Sem imagem, o cartão mostra só o tipo, o título e a descrição.
