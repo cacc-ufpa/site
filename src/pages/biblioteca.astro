@@ -2,7 +2,8 @@
 import CategoryFilter from "@/components/CategoryFilter.astro";
 import FilterItem from "@/components/FilterItem.astro";
 import Notice from "@/components/Notice.astro";
-import PageHead from "@/components/PageHead.astro";
+import BackLink from "@/components/BackLink.astro";
+import TitleBar from "@/components/TitleBar.astro";
 import MaterialCard from "@/components/cards/MaterialCard.astro";
 import Base from "@/layouts/Base.astro";
 import { biblioteca } from "@/lib/collections";
@@ -19,10 +20,18 @@ const categorias = [...new Set(livros.map((livro) => livro.category))];
   title="Biblioteca Virtual"
   description="Livros gratuitos e de acesso aberto para estudantes de Ciência da Computação da UFPA."
 >
-  <PageHead title="Biblioteca Virtual">
-    Livros gratuitos de Computação indicados pela comunidade do CACC. Selecione
-    uma capa para abrir a página original da obra.
-  </PageHead>
+  <section>
+    <div class="mx-auto max-w-7xl px-4 pt-12 md:px-8 md:pt-20">
+      <BackLink href="/vida-academica" label="Vida Acadêmica" />
+      <div class="mt-7">
+        <TitleBar as="h1" title="Biblioteca Virtual" />
+      </div>
+      <p class="mt-4 text-sm text-paper/70">
+        Livros gratuitos de Computação indicados pela comunidade do CACC.
+        Selecione uma capa para abrir a página original da obra.
+      </p>
+    </div>
+  </section>
   <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
     {livros.length ? (
       <CategoryFilter
