@@ -3,15 +3,13 @@ import CategoryFilter from "@/components/CategoryFilter.astro";
 import FilterItem from "@/components/FilterItem.astro";
 import Notice from "@/components/Notice.astro";
 import PageHead from "@/components/PageHead.astro";
-import MaterialCard from "@/components/cards/MaterialCard.astro";
+import BookCard from "@/components/cards/BookCard.astro";
 import Base from "@/layouts/Base.astro";
 import { biblioteca } from "@/lib/collections";
 
-// Livros vivem em content/biblioteca/*.md, separados de cursos e plataformas.
-// Mantemos o mesmo MaterialCard compacto, sem criar páginas individuais de livro.
-const livros = (await biblioteca())
-  .map((item) => ({ ...item, type: "Livro" }))
-  .sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
+const livros = (await biblioteca()).sort((a, b) =>
+  a.title.localeCompare(b.title, "pt-BR"),
+);
 const categorias = [...new Set(livros.map((livro) => livro.category))];
 ---
 
@@ -29,7 +27,7 @@ const categorias = [...new Set(livros.map((livro) => livro.category))];
         empty="Nenhum livro corresponde à pesquisa ou à categoria selecionada."
         searchPlaceholder="Pesquisar por título, autor ou assunto"
       >
-        <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
+        <div class="grid gap-5 lg:grid-cols-2">
           {livros.map((livro) => (
             <FilterItem
               category={livro.category}
@@ -40,7 +38,7 @@ const categorias = [...new Set(livros.map((livro) => livro.category))];
                 livro.category,
               ].join(" ")}
             >
-              <MaterialCard recurso={livro} compact />
+              <BookCard livro={livro} />
             </FilterItem>
           ))}
         </div>

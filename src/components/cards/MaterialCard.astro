@@ -10,71 +10,33 @@ import { cn } from "@/lib/utils";
 
 interface Props {
   recurso: RecursoItem;
-  /** Cartão de livro compacto para a Biblioteca. O Acervo mantém o cartão original. */
-  compact?: boolean;
 }
-const { recurso, compact = false } = Astro.props;
+const { recurso } = Astro.props;
 ---
 
-<ExternalLink
-  href={recurso.url}
-  spotlight
-  class={cn(CARD_CLASS, compact ? "h-full min-w-0" : "min-h-60")}
->
-  {recurso.image ? (
+<ExternalLink href={recurso.url} spotlight class={cn(CARD_CLASS, "min-h-60")}>
+  {recurso.image && (
     <img
       src={recurso.image}
       alt=""
       class:list={[
-        "w-full object-contain",
-        compact ? "h-44 px-2 pt-2 pb-1 sm:h-48" : "p-4",
-        !compact && (recurso.type === "Livro" ? "h-60" : "aspect-[16/8]"),
+        "w-full object-contain p-4",
+        recurso.type === "Livro" ? "h-60" : "aspect-[16/8]",
       ]}
       loading="lazy"
     />
-  ) : compact ? (
-    <div class="grid h-44 place-items-center bg-deep p-3 sm:h-48">
-      <span class="line-clamp-4 text-center text-sm text-muted">
-        {recurso.title}
-      </span>
-    </div>
-  ) : null}
-  <div
-    class:list={["card-surface flex grow flex-col", compact ? "p-3" : "p-5"]}
-  >
-    {!compact && (
-      <CardMeta
-        label={recurso.type}
-        icon={materialIcon(recurso.type)}
-        highlight="always"
-      />
-    )}
-    <h3
-      class:list={[
-        "font-bold leading-tight",
-        compact ? "line-clamp-2 text-base" : "mt-3 text-xl",
-      ]}
-    >
+  )}
+  <div class="card-surface flex grow flex-col p-5">
+    <CardMeta
+      label={recurso.type}
+      icon={materialIcon(recurso.type)}
+      highlight="always"
+    />
+    <h3 class="mt-3 text-xl leading-tight font-bold">
       <DecodeText text={recurso.title} />
     </h3>
-    {recurso.author && (
-      <p
-        class:list={[
-          "text-muted",
-          compact ? "mt-1 line-clamp-2 text-xs" : "mt-2 text-sm",
-        ]}
-      >
-        {recurso.author}
-      </p>
-    )}
-    <p
-      class:list={[
-        "text-paper/70",
-        compact ? "mt-2 line-clamp-3 text-xs" : "mt-3 text-sm",
-      ]}
-    >
-      {recurso.description}
-    </p>
-    {!compact && <CardArrow placement="below" />}
+    {recurso.author && <p class="mt-2 text-sm text-muted">{recurso.author}</p>}
+    <p class="mt-3 text-sm text-paper/70">{recurso.description}</p>
+    <CardArrow placement="below" />
   </div>
 </ExternalLink>
