@@ -1,14 +1,16 @@
 ---
 title: "Aprovação do Calendário Acadêmico de 2027"
-description: "Resumo objetivo que aparece no cartão da home e em Notícias."
-date: "2027-11-1"
+description: "O Consepe aprovou o Calendário Acadêmico de 2027 da UFPA pela Resolução nº 6.115, de 12 de novembro de 2026. Consulte os períodos letivos e prazos."
+date: "2026-11-12"
 category: "Acadêmico"
 author: "CACC"
-image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUqL3ig8IRi74Nm0aQbXPelCdgGqc6esI_ZUn8en4uJuuQM9JJCbLr4M0&s=10"
+image: "/images/noticias/calendario.png"
 source_url: "https://sege.ufpa.br/boletim_interno/downloads/resolucoes/consepe/2026/6115%20Aprova%20o%20Calend%C3%A1rio%20Acad%C3%AAmico%20da%20UFPA%20-%202027.pdf"
 ---
 
-A Pró-Reitoria de Ensino de Graduação (**Proeg**) Nº 6.115 de 12 de Novembro de 2026, que aprovou o Calendário Acadêmico para o ano de 2027.
+O **Conselho Superior de Ensino, Pesquisa e Extensão (Consepe)** da UFPA aprovou o Calendário Acadêmico de 2027 por meio da **Resolução nº 6.115, de 12 de novembro de 2026**.
+
+O documento apresenta os períodos letivos, o cronograma de ações acadêmicas e as datas previstas para 2027. Consulte os anexos e confirme os prazos aplicáveis ao seu curso.
 
 ![calendario](/images/noticias/calendario.png)
 ![calendario](/images/noticias/calendario1.png)
