@@ -142,6 +142,22 @@ export const recursoSchema = z.object({
   image,
 });
 
+/** Livros, separados dos cursos e das plataformas de aprendizagem. */
+export const livroSchema = z.object({
+  ...publication,
+  title,
+  author: title,
+  category: z.enum(ACERVO_CATEGORIAS, {
+    message: `Use uma destas categorias: ${ACERVO_CATEGORIAS.join(", ")}.`,
+  }),
+  description: text,
+  url: externalUrl.refine((url) => url !== "", {
+    message: "Informe o link oficial da obra.",
+  }),
+  image,
+  language: text,
+});
+
 export const manualSchema = z.object({
   ...publication,
   title,

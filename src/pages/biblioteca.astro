@@ -5,12 +5,12 @@ import Notice from "@/components/Notice.astro";
 import PageHead from "@/components/PageHead.astro";
 import MaterialCard from "@/components/cards/MaterialCard.astro";
 import Base from "@/layouts/Base.astro";
-import { acervo } from "@/lib/collections";
+import { biblioteca } from "@/lib/collections";
 
-// A Biblioteca reaproveita a coleção do Acervo: livros são arquivos .md com type: "Livro".
-// Cada card aponta diretamente para a URL original; não há páginas de detalhe para os livros.
-const livros = (await acervo())
-  .filter((item) => item.type.toLocaleLowerCase("pt-BR") === "livro")
+// Livros vivem em content/biblioteca/*.md, separados de cursos e plataformas.
+// Mantemos o mesmo MaterialCard compacto, sem criar páginas individuais de livro.
+const livros = (await biblioteca())
+  .map((item) => ({ ...item, type: "Livro" }))
   .sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
 const categorias = [...new Set(livros.map((livro) => livro.category))];
 ---
