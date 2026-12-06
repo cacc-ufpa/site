@@ -1,16 +1,11 @@
 ---
-import {
-  ArrowUpRight,
-  BookOpen,
-  CalendarDays,
-  MonitorPlay,
-  NotebookTabs,
-} from "lucide-react";
+import { BookOpen } from "lucide-react";
 import CategoryFilter from "@/components/CategoryFilter.astro";
 import FilterItem from "@/components/FilterItem.astro";
 import Notice from "@/components/Notice.astro";
 import PageHead from "@/components/PageHead.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
+import ListRow from "@/components/ListRow.astro";
 import ManualListItem from "@/components/cards/ManualListItem.astro";
 import MaterialCard from "@/components/cards/MaterialCard.astro";
 import Base from "@/layouts/Base.astro";
@@ -32,67 +27,18 @@ const categorias = ACERVO_CATEGORIAS.filter((c) =>
     Livros, recursos de aprendizagem e orientações para acompanhar sua
     graduação.
   </PageHead>
+  {/* Biblioteca tem página própria; Manuais e Recursos já são seções abaixo. */}
   <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
-    <div class="grid gap-4 sm:grid-cols-2">
-      <a
-        href="/biblioteca"
-        class="group card-spotlight card-surface reveal flex min-h-44 flex-col border border-divider p-5 hover:border-accent"
-      >
-        <BookOpen aria-hidden="true" className="size-7 text-accent" />
-        <h2 class="mt-4 text-xl font-bold">Biblioteca Virtual</h2>
-        <p class="mt-2 text-sm text-paper/70">
-          Livros e publicações gratuitas indicados pela comunidade de
-          Computação.
-        </p>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="mt-auto ml-auto size-5 text-accent"
-        />
-      </a>
-      <a
-        href="#recursos"
-        class="group card-spotlight card-surface reveal flex min-h-44 flex-col border border-divider p-5 hover:border-accent"
-      >
-        <MonitorPlay aria-hidden="true" className="size-7 text-accent" />
-        <h2 class="mt-4 text-xl font-bold">Recursos de Aprendizagem</h2>
-        <p class="mt-2 text-sm text-paper/70">
-          Cursos, plataformas, laboratórios e trilhas para estudar e praticar.
-        </p>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="mt-auto ml-auto size-5 text-accent"
-        />
-      </a>
-      <a
-        href="#manuais"
-        class="group card-spotlight card-surface reveal flex min-h-44 flex-col border border-divider p-5 hover:border-accent"
-      >
-        <NotebookTabs aria-hidden="true" className="size-7 text-accent" />
-        <h2 class="mt-4 text-xl font-bold">Guias e Manuais</h2>
-        <p class="mt-2 text-sm text-paper/70">
-          Passo a passo para a vida na UFPA, do Wi-Fi aos procedimentos
-          acadêmicos.
-        </p>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="mt-auto ml-auto size-5 text-accent"
-        />
-      </a>
-      <a
-        href="/noticias/calendario-academico-2027"
-        class="group card-spotlight card-surface reveal flex min-h-44 flex-col border border-divider p-5 hover:border-accent"
-      >
-        <CalendarDays aria-hidden="true" className="size-7 text-accent" />
-        <h2 class="mt-4 text-xl font-bold">Calendário Acadêmico</h2>
-        <p class="mt-2 text-sm text-paper/70">
-          Acesse o comunicado sobre o calendário da UFPA para 2027.
-        </p>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="mt-auto ml-auto size-5 text-accent"
-        />
-      </a>
-    </div>
+    <a
+      href="/biblioteca"
+      class="group block border-y border-divider hover:text-accent"
+    >
+      <ListRow
+        icon={BookOpen}
+        label="Biblioteca Virtual"
+        title="Explorar livros gratuitos de Computação"
+      />
+    </a>
   </section>
   <section
     id="manuais"
