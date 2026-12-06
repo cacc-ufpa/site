@@ -1,6 +1,5 @@
 ---
 title: "Open Data Structures"
-type: "Livro"
 author: "Pat Morin"
 category: "Algoritmos e Estruturas de Dados"
 description: "Introdução gratuita às estruturas de dados, com implementações e análise de algoritmos."

@@ -59,8 +59,8 @@ const categorias = [...new Set(livros.map((livro) => livro.category))];
       </CategoryFilter>
     ) : (
       <Notice>
-        Nenhum livro publicado ainda. Para adicionar um, crie um arquivo
-        Markdown em content/acervo com o campo type: "Livro".
+        Nenhum livro publicado ainda. Para contribuir, utilize o modelo em
+        content/biblioteca/modelo.md.example e envie um Pull Request.
       </Notice>
     )}
     <div class="mt-8">
