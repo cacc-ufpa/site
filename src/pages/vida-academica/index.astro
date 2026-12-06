@@ -2,7 +2,6 @@
 import CategoryFilter from "@/components/CategoryFilter.astro";
 import FilterItem from "@/components/FilterItem.astro";
 import Notice from "@/components/Notice.astro";
-import PageHead from "@/components/PageHead.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ManualListItem from "@/components/cards/ManualListItem.astro";
 import MaterialCard from "@/components/cards/MaterialCard.astro";
@@ -21,13 +20,11 @@ const categorias = ACERVO_CATEGORIAS.filter((c) =>
   title="Vida Acadêmica"
   description="Cursos, plataformas de estudo e manuais para estudantes de Ciência da Computação da UFPA."
 >
-  <PageHead title="Vida Acadêmica">
-    Livros, recursos de aprendizagem e orientações para acompanhar sua
-    graduação.
-  </PageHead>
+  <h1 class="sr-only">Vida Acadêmica</h1>
+  {/* Sem título visível, a primeira seção começa onde o título das outras páginas começaria. */}
   <section
     id="manuais"
-    class="mx-auto max-w-7xl scroll-mt-20 px-4 py-(--section-y) md:px-8"
+    class="mx-auto max-w-7xl scroll-mt-20 px-4 pt-12 pb-(--section-y) md:px-8 md:pt-20"
   >
     <SectionHeader title="Guias e Manuais" />
     {listaManuais.length ? (
