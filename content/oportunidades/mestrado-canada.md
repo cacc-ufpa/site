@@ -5,7 +5,7 @@ category: "Mestrado no exterior"
 organization: "UFPA"
 date: "2026-11-24"
 deadline: "2026-11-26"
-status: "sem_prazo"
+status: "encerrada"
 url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=FZxAYDfdQEaXW56qcHQ3tyLb4UuvAKtEizswhlSbwXFURUVXSEVJQk45TEZLRU9QNU0yUDIxRjBGRi4u"
 ---
 
