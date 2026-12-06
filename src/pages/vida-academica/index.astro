@@ -1,11 +1,9 @@
 ---
-import { BookOpen } from "lucide-react";
 import CategoryFilter from "@/components/CategoryFilter.astro";
 import FilterItem from "@/components/FilterItem.astro";
 import Notice from "@/components/Notice.astro";
 import PageHead from "@/components/PageHead.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
-import ListRow from "@/components/ListRow.astro";
 import ManualListItem from "@/components/cards/ManualListItem.astro";
 import MaterialCard from "@/components/cards/MaterialCard.astro";
 import Base from "@/layouts/Base.astro";
@@ -17,6 +15,8 @@ const recursos = await carregarRecursos();
 const categorias = ACERVO_CATEGORIAS.filter((c) =>
   recursos.some((r) => r.category === c),
 );
+const bibliotecaImagem =
+  "https://upload.wikimedia.org/wikipedia/commons/a/a3/SanDiegoCityCollegeLearningResource_-_bookshelf.jpg";
 ---
 
 <Base
@@ -29,16 +29,42 @@ const categorias = ACERVO_CATEGORIAS.filter((c) =>
   </PageHead>
   {/* Biblioteca tem página própria; Manuais e Recursos já são seções abaixo. */}
   <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
-    <a
-      href="/biblioteca"
-      class="group block border-y border-divider hover:text-accent"
-    >
-      <ListRow
-        icon={BookOpen}
-        label="Biblioteca Virtual"
-        title="Explorar livros gratuitos de Computação"
-      />
-    </a>
+    <div class="border-t border-white/10 pt-8">
+      <a
+        href="/biblioteca"
+        class="group grid gap-6 border border-white/10 bg-white/[0.02] p-4 transition hover:border-[#c298f0]/60 hover:bg-white/[0.03] md:p-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.9fr)] lg:items-center"
+      >
+        <div class="overflow-hidden border border-white/10 bg-black/20">
+          <img
+            src={bibliotecaImagem}
+            alt="Estante de livros"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="h-full min-h-56 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+          />
+        </div>
+
+        <div class="flex h-full flex-col justify-center gap-3">
+          <p class="text-xs uppercase tracking-[0.22em] text-white/55">
+            Biblioteca Aberta
+          </p>
+
+          <h2 class="text-3xl font-semibold leading-tight md:text-4xl">
+            Livros gratuitos para a comunidade
+          </h2>
+
+          <p class="max-w-md text-sm leading-6 text-white/70 md:text-base">
+            Aqui você encontra livros gratuitos de Computação, programação,
+            matemática e áreas relacionadas. Ao clicar em uma capa, você vai
+            direto para a página original da obra.
+          </p>
+
+          <span class="pt-2 text-sm font-medium text-[#c298f0]">
+            Explorar biblioteca →
+          </span>
+        </div>
+      </a>
+    </div>
   </section>
   <section
     id="manuais"
