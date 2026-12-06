@@ -1,12 +1,14 @@
 ---
 title: "NOME DO MATERIAL — SUBSTITUIR"
-type: "Livro" # Livro | Curso | Vídeo | Artigo | Ferramenta | Repositório | Prática | Trilha
-# Deve corresponder EXATAMENTE a uma categoria reconhecida em src/lib/content.ts:
+type: "Livro" # Livros: somente /biblioteca; outros tipos: Acervo em Vida Acadêmica.
+author: "" # Opcional: nome do autor ou dos autores (especialmente para livros).
+# Deve corresponder EXATAMENTE a uma categoria reconhecida em src/lib/schemas.ts:
 category: "Algoritmos e Estruturas de Dados"
 description: "Resumo curto do material e para que ele é útil."
 url: "https://exemplo.org/material" # Link oficial/legítimo, obrigatório na prática.
-image: "" # Opcional: capa em /images/acervo/...; sem imagem o site cria capa gráfica.
+image: "" # Opcional: capa em /images/acervo/... ou URL externa; sem imagem o card fica só com texto.
 ---
 
 > MODELO. O acervo é uma lista de LINKS EXTERNOS, não uma página de artigo.
+> Para adicionar um livro à Biblioteca (sem duplicá-lo no Acervo), use type: "Livro", uma capa em image e um link oficial em url.
 > O corpo abaixo do frontmatter atualmente não é exibido no Acervo.

@@ -47,13 +47,15 @@ const materiais = [
     href: `/manuais/${m.slug}`,
     external: false,
   })),
-  ...(await acervo()).map((r) => ({
-    key: `a${r.slug}`,
-    type: r.type,
-    title: r.title,
-    href: r.url,
-    external: true,
-  })),
+  ...(await acervo())
+    .filter((r) => r.type.toLocaleLowerCase("pt-BR") !== "livro")
+    .map((r) => ({
+      key: `a${r.slug}`,
+      type: r.type,
+      title: r.title,
+      href: r.url,
+      external: true,
+    })),
 ].slice(0, 6);
 const mural = await contribuicoes();
 const home = new URL("/", Astro.site).href;

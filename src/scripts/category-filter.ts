@@ -12,16 +12,31 @@ export function initCategoryFilters(): () => void {
       ...root.querySelectorAll<HTMLButtonElement>("[data-filter-value]"),
     ];
     const openOnly = root.querySelector<HTMLInputElement>("[data-filter-open]");
+    const search = root.querySelector<HTMLInputElement>("[data-filter-search]");
     const items = [...root.querySelectorAll<HTMLElement>("[data-filter-item]")];
     const empty = root.querySelector<HTMLElement>("[data-filter-empty]");
     let selected = all;
+    // Permite pesquisar com ou sem acentos, sem interferir nos demais filtros do site.
+    const normalize = (text: string) =>
+      text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR");
 
     const apply = () => {
+      const terms = normalize(search?.value.trim() ?? "")
+        .split(/\s+/)
+        .filter(Boolean);
       let shown = 0;
       for (const item of items) {
         const visible =
           (selected === all || item.dataset["category"] === selected) &&
-          (!openOnly?.checked || item.dataset["open"] === "true");
+          (!openOnly?.checked || item.dataset["open"] === "true") &&
+          terms.every((term) =>
+            normalize(
+              item.dataset["searchText"] || item.textContent || "",
+            ).includes(term),
+          );
         // Estilo inline, porque os itens são wrappers com `display: contents`, que o atributo `hidden` não consegue
         // esconder.
         item.style.display = visible ? "" : "none";
@@ -42,9 +57,11 @@ export function initCategoryFilters(): () => void {
     };
     chips.forEach((chip) => chip.addEventListener("click", onClick));
     openOnly?.addEventListener("change", apply);
+    search?.addEventListener("input", apply);
     return () => {
       chips.forEach((chip) => chip.removeEventListener("click", onClick));
       openOnly?.removeEventListener("change", apply);
+      search?.removeEventListener("input", apply);
     };
   });
   return () => cleanups.forEach((cleanup) => cleanup());

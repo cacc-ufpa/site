@@ -10,7 +10,10 @@ import { acervo, manuais } from "@/lib/collections";
 import { ACERVO_CATEGORIAS } from "@/lib/schemas";
 
 const listaManuais = await manuais();
-const recursos = await acervo();
+// Livros têm sua própria página: não duplicar itens no Acervo.
+const recursos = (await acervo()).filter(
+  (item) => item.type.toLocaleLowerCase("pt-BR") !== "livro",
+);
 const categorias = ACERVO_CATEGORIAS.filter((c) =>
   recursos.some((r) => r.category === c),
 );

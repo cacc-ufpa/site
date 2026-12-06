@@ -133,6 +133,7 @@ export const recursoSchema = z.object({
   ...publication,
   title,
   type: text,
+  author: text,
   category: z.enum(ACERVO_CATEGORIAS, {
     message: `Use uma destas categorias: ${ACERVO_CATEGORIAS.join(", ")}.`,
   }),

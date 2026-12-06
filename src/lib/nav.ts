@@ -5,6 +5,7 @@ export const NAV = [
   { href: "/oportunidades", label: "Oportunidades" },
   { href: "/projetos", label: "Projetos" },
   { href: "/vida-academica", label: "Vida Acadêmica" },
+  { href: "/biblioteca", label: "Biblioteca" },
   { href: "/gestao", label: "Gestão" },
   { href: "/lojinha", label: "Lojinha" },
   { href: "/contribuidores", label: "Contribuidores" },
