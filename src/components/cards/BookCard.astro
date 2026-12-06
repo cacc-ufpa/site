@@ -1,0 +1,41 @@
+---
+import DecodeText from "@/components/DecodeText.astro";
+import ExternalLink from "@/components/ExternalLink.astro";
+import type { LivroItem } from "@/lib/collections";
+
+/**
+ * Capa à esquerda, encostada nas bordas do card, e texto à direita, como o card de contribuidores. Diferente dele, o
+ * card continua deitado no celular: a capa é estreita e em pé, então não esmaga o texto. As capas não têm todas a
+ * mesma proporção; para aparecerem inteiras, todas têm a mesma altura e a largura de cada uma empurra o texto.
+ */
+interface Props {
+  livro: LivroItem;
+}
+const { title, author, description, url, image } = Astro.props.livro;
+---
+
+<ExternalLink
+  href={url}
+  spotlight
+  class="reveal card-surface flex min-w-0 overflow-hidden"
+>
+  {image ? (
+    <img
+      src={image}
+      alt=""
+      class="h-44 w-auto shrink-0 sm:h-52"
+      loading="lazy"
+    />
+  ) : (
+    <span class="grid aspect-[2/3] h-44 shrink-0 place-items-center bg-deep p-2 text-center text-xs text-muted sm:h-52">
+      <span class="line-clamp-5">{title}</span>
+    </span>
+  )}
+  <div class="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+    <h3 class="text-lg leading-tight font-bold break-words sm:text-xl">
+      <DecodeText text={title} />
+    </h3>
+    <p class="mt-1 text-sm text-muted">{author}</p>
+    <p class="mt-2 text-sm text-paper/70">{description}</p>
+  </div>
+</ExternalLink>

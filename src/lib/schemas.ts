@@ -119,14 +119,16 @@ export const projetoSchema = z.object({
 
 export const ACERVO_CATEGORIAS = [
   "Introdução à Computação",
+  "Programação",
   "Algoritmos e Estruturas de Dados",
   "Desenvolvimento Web",
   "Inteligência Artificial",
   "Redes de Computadores",
   "Cibersegurança",
   "Sistemas Operacionais",
-  "Matemática e Computação",
-  "Computação Geral",
+  "Matemática",
+  "Ferramentas",
+  "Diversos",
 ] as const;
 
 export const recursoSchema = z.object({
