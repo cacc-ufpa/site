@@ -51,21 +51,18 @@ const categorias = [...new Set(livros.map((livro) => livro.category))];
         content/biblioteca/modelo.md.example e envie um Pull Request.
       </Notice>
     )}
-    <div class="mt-8">
-      <Notice>
-        <strong>Sentiu falta de algum livro?</strong> A Biblioteca Virtual é
-        construída pela comunidade! Envie sua sugestão ao CACC ou contribua
-        diretamente pelo{" "}
-        <a
-          href="https://github.com/cacc-ufpa/Site"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-medium text-accent underline underline-offset-2 hover:text-paper"
-        >
-          repositório no GitHub
-        </a>
-        , adicionando um novo livro por meio de um Pull Request.
-      </Notice>
-    </div>
+    <p class="mt-8 bg-accent px-4 py-3 text-center text-sm text-ink">
+      Sentiu falta de algum livro? Envie sua sugestão ao CACC ou adicione o
+      livro pelo{" "}
+      <a
+        href="https://github.com/cacc-ufpa/Site"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium underline underline-offset-2"
+      >
+        repositório no GitHub
+      </a>
+      .
+    </p>
   </section>
 </Base>
