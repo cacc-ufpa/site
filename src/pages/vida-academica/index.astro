@@ -30,19 +30,42 @@ const bibliotecaImagem =
   {/* Biblioteca tem página própria; Manuais e Recursos já são seções abaixo. */}
   <section class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
     <div class="border-t border-white/10 pt-8">
-      <a
-        href="/biblioteca"
-        class="group grid gap-6 border border-white/10 bg-white/[0.02] p-4 transition hover:border-[#c298f0]/60 hover:bg-white/[0.03] md:p-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.9fr)] lg:items-center"
-      >
-        <div class="overflow-hidden border border-white/10 bg-black/20">
-          <img
-            src={bibliotecaImagem}
-            alt="Estante de livros"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-            class="h-full min-h-56 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-          />
-        </div>
+      <div class="group grid gap-6 border border-white/10 bg-white/[0.02] p-4 transition hover:border-[#c298f0]/60 hover:bg-white/[0.03] md:p-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.9fr)] lg:items-center">
+        <figure class="min-w-0">
+          <a
+            href="/biblioteca"
+            class="block overflow-hidden border border-white/10 bg-black/20"
+            aria-label="Explorar Biblioteca Virtual"
+          >
+            <img
+              src={bibliotecaImagem}
+              alt="Estante de livros"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              class="h-full min-h-56 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+            />
+          </a>
+          <figcaption class="mt-2 text-xs leading-relaxed text-muted">
+            Foto:{" "}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:SanDiegoCityCollegeLearningResource_-_bookshelf.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline underline-offset-2 hover:text-accent"
+            >
+              Joe Crawford
+            </a>
+            ·{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/2.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline underline-offset-2 hover:text-accent"
+            >
+              CC BY 2.0
+            </a>
+          </figcaption>
+        </figure>
 
         <div class="flex h-full flex-col justify-center gap-3">
           <p class="text-xs uppercase tracking-[0.22em] text-white/55">
@@ -59,11 +82,11 @@ const bibliotecaImagem =
             direto para a página original da obra.
           </p>
 
-          <span class="pt-2 text-sm font-medium text-[#c298f0]">
+          <a href="/biblioteca" class="pt-2 text-sm font-medium text-[#c298f0]">
             Explorar biblioteca →
-          </span>
+          </a>
         </div>
-      </a>
+      </div>
     </div>
   </section>
   <section
