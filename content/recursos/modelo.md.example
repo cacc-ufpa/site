@@ -1,14 +1,14 @@
 ---
-title: "NOME DO MATERIAL — SUBSTITUIR"
-type: "Livro" # Livros: somente /biblioteca; outros tipos: Acervo em Vida Acadêmica.
-author: "" # Opcional: nome do autor ou dos autores (especialmente para livros).
+title: "NOME DO RECURSO — SUBSTITUIR"
+type: "Curso" # Curso | Vídeo | Ferramenta | Repositório | Prática | Trilha | Artigo
+author: "" # Opcional: autor, equipe ou instituição responsável
 # Deve corresponder EXATAMENTE a uma categoria reconhecida em src/lib/schemas.ts:
 category: "Algoritmos e Estruturas de Dados"
-description: "Resumo curto do material e para que ele é útil."
-url: "https://exemplo.org/material" # Link oficial/legítimo, obrigatório na prática.
-image: "" # Opcional: capa em /images/acervo/... ou URL externa; sem imagem o card fica só com texto.
+description: "Resumo curto da plataforma, curso ou ferramenta e para que serve."
+url: "https://exemplo.org/material" # Link oficial/legítimo
+image: "" # Opcional: /images/recursos/capa.png ou URL externa
 ---
 
-> MODELO. O acervo é uma lista de LINKS EXTERNOS, não uma página de artigo.
-> Para adicionar um livro à Biblioteca (sem duplicá-lo no Acervo), use type: "Livro", uma capa em image e um link oficial em url.
-> O corpo abaixo do frontmatter atualmente não é exibido no Acervo.
+> MODELO. Recursos de Aprendizagem reúne CURSOS, PLATAFORMAS e FERRAMENTAS; não cadastre livros aqui.
+> Para livros gratuitos, utilize content/biblioteca/modelo.md.example.
+> O corpo abaixo do frontmatter não é exibido na página.

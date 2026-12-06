@@ -25,20 +25,21 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 
 ## 2. Mapa das páginas
 
-| Interface                            | Origem dos dados                                                                            | Observações                                                                                                                                          |
-| ------------------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Início** `/`                       | `avisos`, `noticias`, `eventos`, `oportunidades`, `projetos`, `manuais`, `acervo` e `mural` | O hero fica em `src/pages/index.astro`; os dados variáveis vêm das coleções. As contribuições do mural não são editadas à mão: veja `docs/MURAL.md`. |
-| **Eventos** `/eventos`               | `content/eventos/*.md`                                                                      | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna.                                                             |
-| **Gestão** `/gestao`                 | `content/gestao/integrantes.md`                                                             | Um arquivo de configuração.                                                                                                                          |
-| **Contribuidores** `/contribuidores` | `content/contribuidores/*.md`                                                               | Última aba do menu; o "Feito pela comunidade" do rodapé também leva a ela.                                                                           |
-| **Projetos** `/projetos`             | `content/projetos/*.md`                                                                     | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna.                                                                          |
-| **Lojinha** `/lojinha`               | `content/lojinha/*.md` + `content/site.md`                                                  | Catálogo com modal e pedidos por WhatsApp.                                                                                                           |
-| **Vida Acadêmica** `/vida-academica` | `content/manuais/*.md`, `content/acervo/*.md`                                               | Seções Manuais e Acervo, nesta ordem.                                                                                                                |
-| **Manual** `/manuais/:slug`          | `content/manuais/*.md`                                                                      | Página de leitura com sumário automático; listada na seção Manuais de Vida Acadêmica.                                                                |
-| **Oportunidades** `/oportunidades`   | `content/oportunidades/*.md`                                                                | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna.                                              |
-| **Notícias** `/noticias` e detalhe   | `content/noticias/*.md`                                                                     | Categoria, data e as 3 mais recentes na home.                                                                                                        |
-| **Avisos** (faixa da home)           | `content/avisos/*.md`                                                                       | Somente o aviso mais recente aparece em destaque.                                                                                                    |
-| **Configuração do site**             | `content/site.md`                                                                           | WhatsApp padrão, votação do projeto do mês e período da gestão.                                                                                      |
+| Interface                            | Origem dos dados                                                                              | Observações                                                                                                                                          |
+| ------------------------------------ | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Início** `/`                       | `avisos`, `noticias`, `eventos`, `oportunidades`, `projetos`, `manuais`, `recursos` e `mural` | O hero fica em `src/pages/index.astro`; os dados variáveis vêm das coleções. As contribuições do mural não são editadas à mão: veja `docs/MURAL.md`. |
+| **Eventos** `/eventos`               | `content/eventos/*.md`                                                                        | Separação entre próximos e passados. Cartões abrem `url` externa; não há página interna.                                                             |
+| **Gestão** `/gestao`                 | `content/gestao/integrantes.md`                                                               | Um arquivo de configuração.                                                                                                                          |
+| **Contribuidores** `/contribuidores` | `content/contribuidores/*.md`                                                                 | Última aba do menu; o "Feito pela comunidade" do rodapé também leva a ela.                                                                           |
+| **Projetos** `/projetos`             | `content/projetos/*.md`                                                                       | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna.                                                                          |
+| **Lojinha** `/lojinha`               | `content/lojinha/*.md` + `content/site.md`                                                    | Catálogo com modal e pedidos por WhatsApp.                                                                                                           |
+| **Vida Acadêmica** `/vida-academica` | `content/manuais/*.md`, `content/recursos/*.md`                                               | Central com links para Biblioteca, Recursos de Aprendizagem e manuais.                                                                               |
+| **Biblioteca** `/biblioteca`         | `content/biblioteca/*.md`                                                                     | Livros gratuitos com capas, busca, filtros e links externos; nenhuma página de detalhe.                                                              |
+| **Manual** `/manuais/:slug`          | `content/manuais/*.md`                                                                        | Página de leitura com sumário automático; listada na seção Manuais de Vida Acadêmica.                                                                |
+| **Oportunidades** `/oportunidades`   | `content/oportunidades/*.md`                                                                  | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna.                                              |
+| **Notícias** `/noticias` e detalhe   | `content/noticias/*.md`                                                                       | Categoria, data e as 3 mais recentes na home.                                                                                                        |
+| **Avisos** (faixa da home)           | `content/avisos/*.md`                                                                         | Somente o aviso mais recente aparece em destaque.                                                                                                    |
+| **Configuração do site**             | `content/site.md`                                                                             | WhatsApp padrão, votação do projeto do mês e período da gestão.                                                                                      |
 
 ## 3. Eventos — `content/eventos/`
 
@@ -119,13 +120,13 @@ Modelo: `content/manuais/modelo.md.example`.
   ```
 
 - O corpo do Markdown é convertido em HTML na compilação. Quando houver **mais de dois títulos `##`** (três ou mais), o site mostra um **sumário lateral no desktop e acima do texto no celular**.
-- Todos os manuais aparecem na seção **Manuais** de `/vida-academica`; cada um abre sua página em `/manuais/:slug`. Não há página que liste só os manuais.
+- Todos os manuais aparecem na seção **Guias e Manuais** de `/vida-academica`; cada um abre sua página em `/manuais/:slug`. Não há página que liste só os manuais.
 
-## 9. Acervo — `content/acervo/`
+## 9. Recursos de Aprendizagem — `content/recursos/`
 
-Modelo: `content/acervo/modelo.md.example`.
+Modelo: `content/recursos/modelo.md.example`.
 
-- `title` (nome do material), `type` (Livro, Curso, Vídeo, Artigo, Ferramenta, Repositório, Prática, Trilha), `category`, `description`, `url`, `image`.
+- `title` (nome do recurso), `type` (Curso, Vídeo, Artigo, Ferramenta, Repositório, Prática, Trilha), `author` (opcional), `category`, `description`, `url`, `image`.
 - Categorias válidas para os filtros atuais (use **exatamente** a grafia):
   1. Introdução à Computação
   2. Algoritmos e Estruturas de Dados
@@ -135,9 +136,18 @@ Modelo: `content/acervo/modelo.md.example`.
   6. Cibersegurança
   7. Sistemas Operacionais
   8. Matemática e Computação
-- Os materiais aparecem na seção **Acervo** de `/vida-academica`, logo após os manuais, com filtro por categoria. Não há página própria do Acervo.
+- Cursos, laboratórios e plataformas aparecem na seção **Recursos de Aprendizagem** de `/vida-academica`, com filtro por categoria.
 - Os cards são links para `url`. O corpo Markdown **não é utilizado**, portanto descreva brevemente em `description`.
 - Sem imagem, o cartão mostra só o tipo, o título e a descrição.
+
+### Biblioteca Virtual — `content/biblioteca/`
+
+Modelo: `content/biblioteca/modelo.md.example`.
+
+- Cada livro possui um `.md` com `title`, `author`, `category`, `description`, `url` e `image`; `language` e `draft` são opcionais.
+- Uma obra só é publicada após revisão de seu link oficial. `url` é obrigatório; nenhuma página individual é gerada.
+- A Biblioteca fica em `/biblioteca` e é acessada pelo hub de Vida Acadêmica.
+- A pesquisa encontra título, autor, categoria e descrição, e os filtros usam as mesmas categorias do Acervo anterior.
 
 ## 10. Avisos — `content/avisos/`
 
@@ -238,6 +248,6 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 - **Não há coleções de Disciplinas nem de Páginas acadêmicas.** Foram removidas com suas páginas porque não tinham itens publicados, só modelos; um passo a passo acadêmico entra como manual. Os endereços antigos de Disciplinas redirecionam para `/vida-academica` (as regras de redirecionamento ficam em `public/_redirects`).
 - **Só `draft: true` esconde um item**, sem um `published: false` paralelo: dois campos para o mesmo conceito deixavam combinações ambíguas (`published: true` com `draft: true`).
 - **`gestao/integrantes.md` e `site.md` não têm modelo.** São arquivos únicos: o arquivo existente já mostra cada campo, e um modelo ao lado só criava uma segunda cópia para manter.
-- **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo do Acervo. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
+- **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo dos Recursos de Aprendizagem. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
 - **Os links dos contribuidores são só endereços, e o ícone vem do domínio.** Quem edita cola o link do perfil sem escolher ícone nem rótulo; o nome da rede vira o rótulo acessível. Na Gestão os links continuam com `label`, porque lá aparecem como texto.
-- **Manuais e Acervo são seções de Vida Acadêmica, não páginas próprias**, para que o conteúdo acadêmico fique reunido em uma só página; só cada manual mantém sua página de leitura. `/manuais` e `/acervo` redirecionam para `/vida-academica`.
+- **Vida Acadêmica é o hub de estudos**: manuais e Recursos de Aprendizagem aparecem nele; a Biblioteca Virtual possui a listagem `/biblioteca` (sem páginas individuais). `/manuais` e `/acervo` continuam redirecionando para `/vida-academica` para não quebrar links antigos.

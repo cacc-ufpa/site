@@ -16,7 +16,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 import Base from "@/layouts/Base.astro";
 import {
-  acervo,
+  recursos,
   avisos,
   contribuicoes,
   manuais,
@@ -47,7 +47,7 @@ const materiais = [
     href: `/manuais/${m.slug}`,
     external: false,
   })),
-  ...(await acervo())
+  ...(await recursos())
     .filter((r) => r.type.toLocaleLowerCase("pt-BR") !== "livro")
     .map((r) => ({
       key: `a${r.slug}`,

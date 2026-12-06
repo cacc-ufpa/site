@@ -34,7 +34,8 @@
 | [Eventos](https://ufpacacc.com/eventos)               | Próximos e passados, separados automaticamente pela data de hoje em Belém.          |
 | [Oportunidades](https://ufpacacc.com/oportunidades)   | Bolsas, estágios, editais e monitorias, com filtro de inscrições abertas.           |
 | [Projetos](https://ufpacacc.com/projetos)             | O projeto do mês e os projetos dos estudantes.                                      |
-| [Vida Acadêmica](https://ufpacacc.com/vida-academica) | Manuais práticos e um acervo de materiais de estudo.                                |
+| [Vida Acadêmica](https://ufpacacc.com/vida-academica) | Biblioteca, manuais, cursos e plataformas de estudo.                                |
+| [Biblioteca Virtual](https://ufpacacc.com/biblioteca) | Livros gratuitos de Computação com links para as fontes oficiais.                   |
 | [Gestão](https://ufpacacc.com/gestao)                 | Quem faz parte da gestão atual do CA.                                               |
 | [Lojinha](https://ufpacacc.com/lojinha)               | Camisetas, adesivos e outros produtos, com pedido pelo WhatsApp.                    |
 | [Contribuidores](https://ufpacacc.com/contribuidores) | Quem ajudou a construir o site.                                                     |

@@ -50,9 +50,6 @@ export const recursos = async () =>
   (await getCollection("recursos", isPublished)).map(withSlug);
 export type RecursoItem = Awaited<ReturnType<typeof recursos>>[number];
 
-/** Compatibilidade temporária com a home e Vida Acadêmica até o próximo commit. */
-export const acervo = recursos;
-
 export const biblioteca = async () =>
   (await getCollection("biblioteca", isPublished)).map(withSlug);
 export type LivroItem = Awaited<ReturnType<typeof biblioteca>>[number];
