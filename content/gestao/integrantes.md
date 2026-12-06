@@ -7,11 +7,7 @@ members:
     highlight: true
     bio: "Coordena as atividades do CACC, representa a entidade e supervisiona suas decisões administrativas e financeiras."
     photo: "/images/gestao/maya.jpg"
-    links:
-      - label: ""
-        url: "https://instagram.com/usuario"
-      - label: ""
-        url: "mailto:usuario@exemplo.com"
+    links: []
 
   - name: "Nicolas"
     role: "Vice-presidência"

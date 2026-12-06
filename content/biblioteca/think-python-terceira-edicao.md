@@ -1,6 +1,5 @@
 ---
 title: "Think Python — 3ª edição"
-type: "Livro"
 author: "Allen B. Downey"
 category: "Introdução à Computação"
 description: "Livro gratuito de programação em Python, com exercícios e notebooks interativos."
