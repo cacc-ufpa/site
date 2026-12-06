@@ -1,0 +1,13 @@
+---
+title: "TÍTULO DO LIVRO"
+author: "AUTOR OU AUTORES"
+category: "Algoritmos e Estruturas de Dados" # Categoria reconhecida em src/lib/schemas.ts
+description: "Resumo breve sobre os assuntos abordados no livro."
+url: "https://exemplo.org/pagina-oficial-do-livro" # Link legítimo e obrigatório
+image: "" # Opcional: /images/biblioteca/capa.jpg ou URL externa
+language: "Português" # Opcional
+draft: true # Altere para false após revisar informações e disponibilidade
+---
+
+> MODELO: só metadados; o corpo Markdown não é exibido.
+> Não hospede PDFs sem permissão. Prefira links oficiais de autores, editoras e instituições.

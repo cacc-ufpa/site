@@ -46,9 +46,13 @@ export async function projetoDoMesEOutros() {
   return { doMes, outros: todos.filter((p) => p !== doMes) };
 }
 
-export const acervo = async () =>
-  (await getCollection("acervo", isPublished)).map(withSlug);
-export type RecursoItem = Awaited<ReturnType<typeof acervo>>[number];
+export const recursos = async () =>
+  (await getCollection("recursos", isPublished)).map(withSlug);
+export type RecursoItem = Awaited<ReturnType<typeof recursos>>[number];
+
+export const biblioteca = async () =>
+  (await getCollection("biblioteca", isPublished)).map(withSlug);
+export type LivroItem = Awaited<ReturnType<typeof biblioteca>>[number];
 
 export const manuais = async () =>
   (await getCollection("manuais", isPublished)).map(withSlug);

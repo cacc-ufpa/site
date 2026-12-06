@@ -1,0 +1,14 @@
+---
+title: "NOME DO RECURSO — SUBSTITUIR"
+type: "Curso" # Curso | Vídeo | Ferramenta | Repositório | Prática | Trilha | Artigo
+author: "" # Opcional: autor, equipe ou instituição responsável
+# Deve corresponder EXATAMENTE a uma categoria reconhecida em src/lib/schemas.ts:
+category: "Algoritmos e Estruturas de Dados"
+description: "Resumo curto da plataforma, curso ou ferramenta e para que serve."
+url: "https://exemplo.org/material" # Link oficial/legítimo
+image: "" # Opcional: /images/recursos/capa.png ou URL externa
+---
+
+> MODELO. Recursos de Aprendizagem reúne CURSOS, PLATAFORMAS e FERRAMENTAS; não cadastre livros aqui.
+> Para livros gratuitos, utilize content/biblioteca/modelo.md.example.
+> O corpo abaixo do frontmatter não é exibido na página.

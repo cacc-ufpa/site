@@ -6,14 +6,16 @@
 interface Props {
   category: string;
   open?: boolean;
+  searchText?: string;
 }
-const { category, open = false } = Astro.props;
+const { category, open = false, searchText = "" } = Astro.props;
 ---
 
 <div
   class="contents"
   data-filter-item
   data-category={category}
+  data-search-text={searchText}
   data-open={String(open)}
 >
   <slot />

@@ -19,6 +19,7 @@ const linkPath = (pathname: string) => pathname.replace(/(index)?\.html$/, "");
 /** Uma seção continua ativa nas suas subpáginas. */
 export function isNavActive(href: string, pathname: string): boolean {
   const path = linkPath(pathname);
+  if (href === "/vida-academica" && path === "/biblioteca") return true;
   return href === "/"
     ? path === "/"
     : path === href || path.startsWith(`${href}/`);

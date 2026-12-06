@@ -6,6 +6,7 @@ import {
   contribuidorSchema,
   eventoSchema,
   gestaoSchema,
+  livroSchema,
   manualSchema,
   noticiaSchema,
   oportunidadeSchema,
@@ -35,9 +36,13 @@ export const collections = {
     loader: markdown("projetos"),
     schema: projetoSchema,
   }),
-  acervo: defineCollection({
-    loader: markdown("acervo"),
+  recursos: defineCollection({
+    loader: markdown("recursos"),
     schema: recursoSchema,
+  }),
+  biblioteca: defineCollection({
+    loader: markdown("biblioteca"),
+    schema: livroSchema,
   }),
   manuais: defineCollection({
     loader: markdown("manuais"),
