@@ -33,7 +33,7 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 | **Contribuidores** `/contribuidores` | `content/contribuidores/*.md`                                                                 | Última aba do menu; o "Feito pela comunidade" do rodapé também leva a ela.                                                                           |
 | **Projetos** `/projetos`             | `content/projetos/*.md`                                                                       | Projeto do mês e lista. Cartões abrem `url` externa; não há página interna.                                                                          |
 | **Lojinha** `/lojinha`               | `content/lojinha/*.md` + `content/site.md`                                                    | Catálogo com modal e pedidos por WhatsApp.                                                                                                           |
-| **Vida Acadêmica** `/vida-academica` | `content/manuais/*.md`, `content/recursos/*.md`                                               | Central com links para Biblioteca, Recursos de Aprendizagem e manuais.                                                                               |
+| **Vida Acadêmica** `/vida-academica` | `content/manuais/*.md`, `content/recursos/*.md`                                               | Central com Recursos de Aprendizagem e manuais.                                                                                                      |
 | **Biblioteca** `/biblioteca`         | `content/biblioteca/*.md`                                                                     | Livros gratuitos com capas, busca, filtros e links externos; nenhuma página de detalhe.                                                              |
 | **Manual** `/manuais/:slug`          | `content/manuais/*.md`                                                                        | Página de leitura com sumário automático; listada na seção Manuais de Vida Acadêmica.                                                                |
 | **Oportunidades** `/oportunidades`   | `content/oportunidades/*.md`                                                                  | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna.                                              |
@@ -140,13 +140,13 @@ Modelo: `content/recursos/modelo.md.example`.
 - Os cards são links para `url`. O corpo Markdown **não é utilizado**, portanto descreva brevemente em `description`.
 - Sem imagem, o cartão mostra só o tipo, o título e a descrição.
 
-### Biblioteca Virtual — `content/biblioteca/`
+### Biblioteca — `content/biblioteca/`
 
 Modelo: `content/biblioteca/modelo.md.example`.
 
 - Cada livro possui um `.md` com `title`, `author`, `category`, `description`, `url` e `image`; `language` e `draft` são opcionais.
 - Uma obra só é publicada após revisão de seu link oficial. `url` é obrigatório; nenhuma página individual é gerada.
-- A Biblioteca fica em `/biblioteca` e é acessada pelo hub de Vida Acadêmica.
+- A Biblioteca fica em `/biblioteca`, com aba própria no menu.
 - A pesquisa encontra título, autor, categoria e descrição, e os filtros usam as mesmas categorias do Acervo anterior.
 
 ## 10. Avisos — `content/avisos/`
@@ -250,4 +250,4 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 - **`gestao/integrantes.md` e `site.md` não têm modelo.** São arquivos únicos: o arquivo existente já mostra cada campo, e um modelo ao lado só criava uma segunda cópia para manter.
 - **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo dos Recursos de Aprendizagem. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
 - **Os links dos contribuidores são só endereços, e o ícone vem do domínio.** Quem edita cola o link do perfil sem escolher ícone nem rótulo; o nome da rede vira o rótulo acessível. Na Gestão os links continuam com `label`, porque lá aparecem como texto.
-- **Vida Acadêmica é o hub de estudos**: manuais e Recursos de Aprendizagem aparecem nele; a Biblioteca Virtual possui a listagem `/biblioteca` (sem páginas individuais). `/manuais` e `/acervo` continuam redirecionando para `/vida-academica` para não quebrar links antigos.
+- **Vida Acadêmica é o hub de estudos**: manuais e Recursos de Aprendizagem aparecem nele; a Biblioteca tem aba própria no menu, com a listagem `/biblioteca` (sem páginas individuais). `/manuais` e `/acervo` continuam redirecionando para `/vida-academica` para não quebrar links antigos.
