@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://ufpacacc.com/sitemap.xml
+Sitemap: https://ufpacacc.com/sitemap-index.xml
