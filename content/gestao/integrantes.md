@@ -71,7 +71,7 @@ members:
   - name: "Mateus Brito"
     role: "Diretor de Cultura e Lazer"
     bio: "Coordena atividades culturais, esportivas e recreativas, promovendo eventos e a integração da comunidade acadêmica."
-    photo: "https://thumbs.dreamstime.com/b/golden-retriever-2221530.jpg"
+    photo: "/images/gestao/mateusB.jpg"
     links: []
 
   - name: "Yulle Oliveira"
