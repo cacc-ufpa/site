@@ -2,14 +2,14 @@
 demo: true
 intro: "O Centro Acadêmico de Ciência da Computação (CACC), com sede na Cidade Universitária Professor José Silveira Neto, da Universidade Federal do Pará (UFPA), é o órgão de participação do corpo discente do Curso de Ciência da Computação."
 members:
-  - name: "Anamaya"
+  - name: "Anamaya Oliveira"
     role: "Presidência"
     highlight: true
     bio: "Coordena as atividades do CACC, representa a entidade e supervisiona suas decisões administrativas e financeiras."
     photo: "/images/gestao/maya.jpg"
     links: []
 
-  - name: "Nicolas"
+  - name: "Nicolas Alho"
     role: "Vice-presidência"
     highlight: true
     bio: "Auxilia a Presidência na administração do CACC e assume suas responsabilidades quando necessário."
@@ -22,13 +22,13 @@ members:
     photo: "/images/gestao/juliana.jpg"
     links: []
 
-  - name: "Sara"
+  - name: "Sara Matos"
     role: "Diretora de Comunicação"
     bio: "Coordena a divulgação das atividades do CACC e fortalece a comunicação com estudantes e outras instituições."
     photo: "/images/gestao/sara.jpg"
     links: []
 
-  - name: "Giuliana"
+  - name: "Giuliana Pinheiro"
     role: "Vice-Diretora de comunicação"
     bio: "Auxilia na divulgação de informações, campanhas e eventos, contribuindo para a comunicação institucional do CACC."
     photo: "/images/gestao/giuliana.jpg"
@@ -38,7 +38,17 @@ members:
     role: "Diretor de Planejamento"
     bio: "Planeja e acompanha as atividades do CACC, articula iniciativas acadêmicas e busca recursos e parcerias."
     photo: "/images/gestao/yuri.png"
-    links: []
+    links:
+      - label: "GitHub"
+        url: "https://github.com/vaneldoga"
+      - label: "Codeberg"
+        url: "https://codeberg.org/vanel"
+      - label: "LinkedIn"
+        url: "https://www.linkedin.com/in/yuri-delgado/"
+      - label: "Youtube"
+        url: "https://www.youtube.com/@vanel_sh"
+      - label: "Site"
+        url: "https://amawire.netlify.app/"
 
   - name: "Mateus Cezário"
     role: "Vice-Diretor de Planejamento"
@@ -50,5 +60,17 @@ members:
     role: "Vice-Diretora de Cultura e Lazer"
     bio: "Auxilia na organização de eventos culturais e esportivos, incentivando a convivência e a integração da comunidade acadêmica."
     photo: "/images/gestao/yulle.png"
+    links: []
+
+  - name: "João Muniz"
+    role: "Diretor de Design"
+    bio: "Coordena a produção de materiais gráficos e desenvolve a identidade visual das iniciativas e eventos do CACC."
+    photo: "/images/gestao/joao.jpg"
+    links: []
+
+  - name: "Marcely Anjos"
+    role: "Vice-Diretora de Design"
+    bio: "Auxilia na criação de materiais gráficos e no desenvolvimento das soluções visuais para as atividades do CACC."
+    photo: "/images/gestao/marcely.jpg"
     links: []
 ---
