@@ -16,10 +16,22 @@ members:
     photo: "/images/gestao/nicolas.jpg"
     links: []
 
+  - name: "Kamila Sarmanho"
+    role: "Secretária Geral"
+    bio: "Coordena a secretaria do CACC, organiza documentos e correspondências, registra as atas das reuniões e elabora o relatório anual da gestão administrativa."
+    photo: "/images/gestao/kamila.jpg"
+    links: []
+
   - name: "Juliana Rodrigues"
     role: "Tesoureira Geral"
     bio: "Administra os recursos financeiros do CACC, mantém os registros contábeis e organiza balancetes e prestações de contas."
     photo: "/images/gestao/juliana.jpg"
+    links: []
+
+  - name: "Andrielson"
+    role: "1º Tesoureiro"
+    bio: "Auxilia a Tesouraria Geral na administração dos recursos financeiros, nos registros contábeis e na prestação de contas, assumindo suas responsabilidades quando necessário."
+    photo: "/images/gestao/andrielson.jpg"
     links: []
 
   - name: "Sara Matos"
@@ -54,6 +66,12 @@ members:
     role: "Vice-Diretor de Planejamento"
     bio: "Auxilia na organização e execução do planejamento, acompanhando projetos, iniciativas acadêmicas e parcerias."
     photo: "/images/gestao/mateus.jpg"
+    links: []
+
+  - name: "Mateus Brito"
+    role: "Diretor de Cultura e Lazer"
+    bio: "Coordena atividades culturais, esportivas e recreativas, promovendo eventos e a integração da comunidade acadêmica."
+    photo: "https://thumbs.dreamstime.com/b/golden-retriever-2221530.jpg"
     links: []
 
   - name: "Yulle Oliveira"
