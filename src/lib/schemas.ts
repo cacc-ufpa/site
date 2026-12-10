@@ -76,6 +76,12 @@ const title = z.string().trim().min(1, "Informe o título.");
 
 const link = z.object({ label: text, url: contactUrl });
 
+/** Os contatos de uma pessoa, só endereços: o ícone de cada um vem do domínio (veja `contact-icon.ts`). */
+const contactLinks = z
+  .array(contactUrl)
+  .nullish()
+  .transform((links) => (links ?? []).filter(Boolean));
+
 /** Toda coleção pode segurar um arquivo com `draft: true`. */
 const publication = { draft: z.boolean().default(false) };
 
@@ -197,19 +203,13 @@ export const gestaoSchema = z.object({
         bio: text,
         photo: image,
         highlight: z.boolean().default(false),
-        links: z
-          .array(link)
-          .nullish()
-          .transform((links) => links ?? []),
+        links: contactLinks,
       }),
     )
     .default([]),
 });
 
-/**
- * Um contribuidor do site, não confundir com a contribuição do mural (`contribuicaoSchema`). Os links são só endereços:
- * o ícone de cada um vem do domínio (veja `contact-icon.ts`).
- */
+/** Um contribuidor do site, não confundir com a contribuição do mural (`contribuicaoSchema`). */
 export const contribuidorSchema = z.object({
   ...publication,
   name: title,
@@ -217,10 +217,7 @@ export const contribuidorSchema = z.object({
   photo: image,
   highlight: z.boolean().default(false),
   work: text,
-  links: z
-    .array(contactUrl)
-    .nullish()
-    .transform((links) => (links ?? []).filter(Boolean)),
+  links: contactLinks,
 });
 
 export const siteSchema = z.object({

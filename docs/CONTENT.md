@@ -77,7 +77,7 @@ Modelo: `content/projetos/modelo.md.example`.
 
 - `demo`: booleano, sinaliza dados de demonstração. Deixe `false` com informações reais revisadas.
 - `intro`: texto de apresentação.
-- `members`: lista de integrantes, cada um com `name`, `role`, `bio`, `photo`, `highlight` (`true`/`false`) e `links` (`[{ label, url }]`).
+- `members`: lista de integrantes, cada um com `name`, `role`, `bio`, `photo`, `highlight` (`true`/`false`) e `links` (lista de endereços, no mesmo formato e com os mesmos ícones da seção 6).
 - O componente lê **o primeiro arquivo** encontrado no diretório `gestao/`; por segurança, **edite o arquivo `integrantes.md` existente e não crie outro `.md` nesta pasta**.
 - O texto Markdown após o frontmatter não é usado nesse módulo.
 
@@ -252,5 +252,5 @@ Não edite código apenas para publicar conteúdo regular: os templates Markdown
 - **Só `draft: true` esconde um item**, sem um `published: false` paralelo: dois campos para o mesmo conceito deixavam combinações ambíguas (`published: true` com `draft: true`).
 - **`gestao/integrantes.md` e `site.md` não têm modelo.** São arquivos únicos: o arquivo existente já mostra cada campo, e um modelo ao lado só criava uma segunda cópia para manter.
 - **Eventos, projetos e oportunidades levam a sites externos.** As informações completas já vivem na página do organizador (inscrição, repositório, edital); duplicá-las aqui exigia manter dois textos em sincronia. Por isso essas coleções não têm página interna e usam um único campo `url`, o mesmo dos Recursos de Aprendizagem. Sem `url`, o cartão continua exibindo as informações, mas não é clicável. Os endereços das antigas páginas internas redirecionam para a listagem da coleção.
-- **Os links dos contribuidores são só endereços, e o ícone vem do domínio.** Quem edita cola o link do perfil sem escolher ícone nem rótulo; o nome da rede vira o rótulo acessível. Na Gestão os links continuam com `label`, porque lá aparecem como texto.
+- **Os links da Gestão e dos contribuidores são só endereços, e o ícone vem do domínio.** Quem edita cola o link do perfil sem escolher ícone nem rótulo; o nome da rede vira o rótulo acessível.
 - **Vida Acadêmica é o hub de estudos**: manuais e Recursos de Aprendizagem aparecem nele; a Biblioteca tem aba própria no menu, com a listagem `/biblioteca` (sem páginas individuais). `/manuais` e `/acervo` continuam redirecionando para `/vida-academica` para não quebrar links antigos.
