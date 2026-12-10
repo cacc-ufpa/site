@@ -4,21 +4,21 @@ O site é totalmente estático: `astro build` lê o Markdown em `content/`, gera
 
 ## Organização do projeto
 
-| Caminho                  | O que contém                                                                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `content/`               | Uma pasta por coleção, um arquivo Markdown por item (veja o guia de conteúdo).                                                                          |
-| `src/content.config.ts`  | Declara as coleções: qual pasta cada uma lê e qual schema a valida.                                                                                     |
-| `src/lib/schemas.ts`     | Schemas Zod do frontmatter de cada coleção. Zod puro, para que os scripts do mural (Node puro) também os usem.                                          |
-| `src/lib/content.ts`     | Regras puras compartilhadas por páginas e testes: o dia de hoje em Belém, eventos passados, oportunidades abertas, formatação de datas e preços.        |
-| `src/lib/collections.ts` | O que cada página lê: só entradas publicadas, ordenadas, com o nome do arquivo como `slug`.                                                             |
-| `src/pages/`             | Um arquivo por rota. Os arquivos `[slug].astro` geram uma página por entrada de notícias e manuais.                                                     |
-| `src/layouts/Base.astro` | Tags do head, cabeçalho, rodapé e a configuração de troca de página compartilhada por todas as páginas.                                                 |
-| `src/components/`        | Componentes Astro (cards em `cards/`), as ilhas React do mural em `mural/` e os poucos primitivos de UI em `ui/`.                                       |
-| `src/scripts/`           | Pequenos scripts de navegador: títulos que se decodificam, spotlight dos cards, cabeçalho, filtros por categoria, diálogos da lojinha, fundos animados. |
-| `scripts/`               | Scripts de moderação do mural executados pelo GitHub Actions e o gerador do banner do README (`node scripts/readme-banner.ts`).                         |
-| `integrations/`          | Integração do Astro que reduz `public/images` depois do build e aponta as páginas para as versões reduzidas.                                            |
-| `public/_redirects`      | Redirecionamentos do Netlify a partir de endereços de páginas removidas.                                                                                |
-| `public/_headers`        | Cabeçalhos HTTP do Netlify: o tempo que o navegador reaproveita cada arquivo (veja [PERFORMANCE.md](PERFORMANCE.md)).                                   |
+| Caminho                  | O que contém                                                                                                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/`               | Uma pasta por coleção, um arquivo Markdown por item (veja o guia de conteúdo).                                                                                                     |
+| `src/content.config.ts`  | Declara as coleções: qual pasta cada uma lê e qual schema a valida.                                                                                                                |
+| `src/lib/schemas.ts`     | Schemas Zod do frontmatter de cada coleção. Zod puro, para que os scripts do mural (Node puro) também os usem.                                                                     |
+| `src/lib/content.ts`     | Regras puras compartilhadas por páginas e testes: o dia de hoje em Belém, eventos passados, oportunidades abertas, formatação de datas e preços.                                   |
+| `src/lib/collections.ts` | O que cada página lê: só entradas publicadas, ordenadas, com o nome do arquivo como `slug`.                                                                                        |
+| `src/pages/`             | Um arquivo por rota. Os arquivos `[slug].astro` geram uma página por entrada de notícias e manuais.                                                                                |
+| `src/layouts/Base.astro` | Tags do head, cabeçalho, rodapé e a configuração de troca de página compartilhada por todas as páginas.                                                                            |
+| `src/components/`        | Componentes Astro (cards em `cards/`), as ilhas React do mural em `mural/` e os poucos primitivos de UI em `ui/`.                                                                  |
+| `src/scripts/`           | Pequenos scripts de navegador: títulos que se decodificam, spotlight dos cards, cabeçalho, pré-carregamento das abas, filtros por categoria, diálogos da lojinha, fundos animados. |
+| `scripts/`               | Scripts de moderação do mural executados pelo GitHub Actions e o gerador do banner do README (`node scripts/readme-banner.ts`).                                                    |
+| `integrations/`          | Integração do Astro que reduz `public/images` depois do build e aponta as páginas para as versões reduzidas.                                                                       |
+| `public/_redirects`      | Redirecionamentos do Netlify a partir de endereços de páginas removidas.                                                                                                           |
+| `public/_headers`        | Cabeçalhos HTTP do Netlify: o tempo que o navegador reaproveita cada arquivo (veja [PERFORMANCE.md](PERFORMANCE.md)).                                                              |
 
 ## Como uma página é gerada
 
