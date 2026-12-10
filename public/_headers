@@ -2,3 +2,7 @@
 # página que acabou de pré-carregar, e a troca de página esperaria essa ida e volta. Veja docs/PERFORMANCE.md.
 /*
   Cache-Control: public, max-age=300
+
+# O nome destes arquivos tem o hash do conteúdo: uma versão nova sempre tem outro endereço.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

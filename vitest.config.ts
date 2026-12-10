@@ -8,6 +8,6 @@ export default getViteConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    include: ["{src,scripts}/**/*.test.ts"],
+    include: ["{src,scripts,integrations}/**/*.test.ts"],
   },
 });

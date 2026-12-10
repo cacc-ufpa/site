@@ -13,7 +13,6 @@ const isActive = (href: string) => isNavActive(href, Astro.url.pathname);
           <a
             href={href}
             aria-current={isActive(href) ? "page" : undefined}
-            data-astro-prefetch="viewport"
             class="flex items-center px-3 text-sm font-medium not-aria-[current=page]:hover:text-accent"
           >
             <span class="relative" data-nav-label={href}>
@@ -51,7 +50,6 @@ const isActive = (href: string) => isNavActive(href, Astro.url.pathname);
         <a
           href={href}
           aria-current={isActive(href) ? "page" : undefined}
-          data-astro-prefetch="viewport"
           class="block border-b border-divider px-4 py-3 text-paper aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-4"
         >
           <span class="display text-display-sm">{label}</span>
