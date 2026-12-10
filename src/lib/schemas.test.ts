@@ -101,11 +101,9 @@ describe("oportunidadeSchema", () => {
 describe("gestaoSchema", () => {
   it("aceita links de e-mail para os integrantes", () => {
     const parsed = gestaoSchema.parse({
-      members: [
-        { name: "Ana", links: [{ label: "E-mail", url: "mailto:a@b.c" }] },
-      ],
+      members: [{ name: "Ana", links: ["mailto:a@b.c"] }],
     });
-    expect(parsed.members[0]?.links[0]?.url).toBe("mailto:a@b.c");
+    expect(parsed.members[0]?.links).toEqual(["mailto:a@b.c"]);
   });
 });
 
