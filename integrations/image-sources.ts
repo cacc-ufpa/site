@@ -1,12 +1,18 @@
-/**
- * Troca o `src` de cada `<img>` pelo que `replacementFor` devolver, se devolver algo. O resto do HTML (links, Open Graph)
- * mantém o caminho original.
- */
+/** O `src` de um `<img>`, e um caminho de `/images/` entre as props de uma ilha React, que o Astro serializa no HTML. */
+const IMAGE_SOURCES =
+  /(?<=<img\b[^>]*?\ssrc=")[^"]+(?=")|(?<=&quot;)\/images\/[^"&]+(?=&quot;)/g;
+
+const decodeAmpersands = (src: string) => src.replace(/&(amp|#38);/g, "&");
+
+export const findImageSources = (html: string) =>
+  (html.match(IMAGE_SOURCES) ?? []).map(decodeAmpersands);
+
+/** Troca cada imagem que está em `sources`. O resto do HTML (links, Open Graph) mantém o endereço original. */
 export const replaceImageSources = (
   html: string,
-  replacementFor: (src: string) => string | undefined,
+  sources: ReadonlyMap<string, string>,
 ) =>
   html.replace(
-    /(<img\b[^>]*?\ssrc=")([^"]+)(?=")/g,
-    (_, start: string, src: string) => start + (replacementFor(src) ?? src),
+    IMAGE_SOURCES,
+    (src) => sources.get(decodeAmpersands(src)) ?? src,
   );

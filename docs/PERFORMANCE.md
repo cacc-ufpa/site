@@ -12,10 +12,11 @@ As páginas enviam um bundle pequeno com os scripts de `src/scripts/` e o rotead
 
 ## Imagens
 
-- `integrations/optimize-images.ts` roda depois do build e gera duas versões de cada imagem de `public/images`. O repositório mantém os originais, e os arquivos de conteúdo continuam apontando para `/images/...`.
-  - **No caminho original**, para links diretos e o quadro do mural: no máximo 1600 px no lado maior, PNG com paleta ou JPEG com mozjpeg.
-  - **Em `/_astro/`, com o hash do conteúdo no nome**, para o `<img>` das páginas, que o build reescreve: WebP com no máximo 1200 px (os cards nunca aparecem com mais de ~600 px CSS), ou a versão acima quando ela é menor, como em capturas de tela com poucas cores.
-- O log do build mostra o total dos originais e o das versões das páginas (de cerca de 19 MB para cerca de 2 MB).
+- `integrations/optimize-images.ts` roda depois do build. O repositório mantém os originais, e os arquivos de conteúdo continuam com o caminho `/images/...` ou o endereço de outro site.
+  - **Toda imagem que uma página mostra** ganha uma versão em `/_astro/`, com o hash do conteúdo no nome, e o build aponta a página para ela: WebP com no máximo 1200 px (os cards nunca aparecem com mais de ~600 px CSS), ou o formato original quando ele é menor, como em capturas de tela com poucas cores. Isso inclui as contribuições do mural, que chegam ao React pelas props da ilha.
+  - **As imagens de outros sites** são baixadas a cada build e servidas pelo nosso domínio. Quando o download falha, ou o formato não é PNG, JPEG nem WebP, o build avisa no log e a página continua usando o endereço original.
+  - **Os arquivos de `public/images`** também são recomprimidos no caminho original, para links diretos, com no máximo 1600 px.
+- O log do build mostra o total das imagens das páginas antes e depois (de cerca de 10 MB para menos de 2 MB).
 - As imagens dos cards carregam sob demanda (lazy loading), exceto as do topo das abas, que são pré-carregadas (veja abaixo).
 
 ## Fundos animados
@@ -33,7 +34,7 @@ O `ClientRouter` busca a página nova com um `fetch` comum e espera o CSS que s�
 
 - **Abas do cabeçalho** (`src/scripts/tab-prefetch.ts`). Enquanto as abas estão na tela (no desktop, sempre; no celular, com o menu aberto), o script mantém prontos o HTML de cada uma, o CSS dela e as imagens do site entre as quatro primeiras do conteúdo. O HTML é renovado a cada 4 minutos com o site visível, e ao voltar para ele, antes de vencerem os 5 minutos do cache. As imagens ficam na memória do documento e aparecem junto com a página. Nada é pré-carregado com economia de dados ou em conexões 2G.
 - **Outros links internos** pré-carregam o HTML quando o cursor passa sobre eles ou no toque (`prefetch` em `astro.config.ts`), uma vez por visita.
-- **Imagens de outros sites** não são pré-carregadas e aparecem depois da troca, no tempo do servidor delas.
+- **Uma imagem que o build não conseguiu baixar** não é pré-carregada e aparece depois da troca, no tempo do servidor dela.
 
 O Netlify serve tudo com `max-age=0, must-revalidate`, o que obrigaria o navegador a confirmar até uma página que acabou de baixar. `public/_headers` define 5 minutos para tudo e um ano para `/_astro/`, onde o nome de cada arquivo muda com o conteúdo. O cache da CDN do Netlify não muda; ele continua sendo invalidado a cada deploy.
 
@@ -42,6 +43,7 @@ O Netlify serve tudo com `max-age=0, must-revalidate`, o que obrigaria o navegad
 - **Limitar o enxame em vez de desligá-lo no celular.** Quadros a 30 por segundo e escala de 1,5 cortam a maior parte do custo sem mudança visível em linhas finas e lentas, e a página continua igual em todos os aparelhos.
 - **Aquecer o enxame em fatias na thread principal em vez de num Web Worker.** As fatias tiram o aquecimento da transição com poucas linhas no mesmo arquivo; o worker o tiraria da thread principal de vez, mas exigiria outro arquivo e serializar o estado do enxame. O custo é o fundo surgir cerca de 1 s depois do clique no desktop, já com a página na tela.
 - **Reescrever o `src` no build em vez de mudar o caminho das imagens no conteúdo.** Quem edita continua usando `/images/...` com o arquivo que tiver. O nome com hash permite guardar a imagem por um ano sem que uma foto trocada continue aparecendo na versão antiga.
+- **Baixar as imagens de outros sites no build em vez de guardá-las no repositório.** Vale para qualquer endereço que alguém use no conteúdo, sem um passo manual, e a página não depende do outro servidor nem conta a ele quem a visitou. O custo é o build depender da rede, por isso uma falha só mantém o endereço original.
 - **Pré-carregar sem esperar o cursor só as abas do cabeçalho.** Pré-carregar todo link visível baixaria a maior parte do site na página inicial, que aponta para tudo. Sem as abas, o celular, que não tem cursor, só pré-carregaria no toque.
 - **Script próprio para as abas em vez do pré-carregamento do Astro.** O do Astro busca cada página uma única vez por documento, que o `ClientRouter` nunca troca: passados os 5 minutos do cache, o clique voltava a esperar o servidor. Ele também não busca o CSS nem as imagens da página.
 - **Só as primeiras imagens de cada aba.** O pré-carregamento gasta dados até de quem nunca abre a aba; quatro cobrem o que aparece sem rolar, e as outras têm tempo de carregar durante a rolagem.

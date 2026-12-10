@@ -16,7 +16,7 @@ O site é totalmente estático: `astro build` lê o Markdown em `content/`, gera
 | `src/components/`        | Componentes Astro (cards em `cards/`), as ilhas React do mural em `mural/` e os poucos primitivos de UI em `ui/`.                                                                  |
 | `src/scripts/`           | Pequenos scripts de navegador: títulos que se decodificam, spotlight dos cards, cabeçalho, pré-carregamento das abas, filtros por categoria, diálogos da lojinha, fundos animados. |
 | `scripts/`               | Scripts de moderação do mural executados pelo GitHub Actions e o gerador do banner do README (`node scripts/readme-banner.ts`).                                                    |
-| `integrations/`          | Integração do Astro que reduz `public/images` depois do build e aponta as páginas para as versões reduzidas.                                                                       |
+| `integrations/`          | Integração do Astro que reduz as imagens depois do build e aponta as páginas para as versões reduzidas.                                                                            |
 | `public/_redirects`      | Redirecionamentos do Netlify a partir de endereços de páginas removidas.                                                                                                           |
 | `public/_headers`        | Cabeçalhos HTTP do Netlify: o tempo que o navegador reaproveita cada arquivo (veja [PERFORMANCE.md](PERFORMANCE.md)).                                                              |
 
