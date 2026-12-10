@@ -76,7 +76,7 @@ const home = new URL("/", Astro.site).href;
 >
   <section
     data-hero
-    class="home-cover relative isolate -mt-(--header-h) flex min-h-[75svh] cursor-grab touch-pan-y flex-col overflow-x-clip pt-(--header-h) data-dragging:cursor-grabbing"
+    class="home-cover relative isolate -mt-(--header-h) flex min-h-[75svh] cursor-grab touch-pan-y flex-col overflow-x-clip pt-(--header-h) data-dragging:cursor-grabbing data-dragging:select-none"
   >
     {/* Grafo 3D no fundo do hero, que gira ao arrastar (src/scripts/hero-graph.ts). */}
     <canvas
@@ -97,7 +97,8 @@ const home = new URL("/", Astro.site).href;
         draggable="false"
         class="-mb-8 w-52 animate-float drop-shadow-(--hero-shadow) transition-[scale] duration-300 hover:scale-105 sm:-mb-10 sm:w-64 md:-mb-12 md:w-80"
       />
-      <p class="hero-text-halo mt-4 max-w-xl text-lg leading-relaxed text-paper">
+      {/* `relative` põe o texto acima da faixa transparente do PNG, que impediria de selecioná-lo. */}
+      <p class="hero-text-halo relative mt-4 max-w-xl cursor-text text-lg leading-relaxed text-paper in-data-dragging:cursor-grabbing">
         Eventos, projetos e tudo para sobreviver ao curso. Feito por e para
         estudantes de Ciência da Computação da UFPA.
       </p>
