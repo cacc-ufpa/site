@@ -55,7 +55,7 @@ members:
       - "https://codeberg.org/vanel"
       - "https://www.linkedin.com/in/yuri-delgado/"
       - "https://www.youtube.com/@vanel_sh"
-      - "https://amawire.netlify.app/"
+      - "https://vanel.codeberg.page/"
 
   - name: "Mateus Cezário"
     role: "Vice-Diretor de Planejamento"
