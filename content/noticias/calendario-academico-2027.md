@@ -4,7 +4,7 @@ description: "O Consepe aprovou o Calendário Acadêmico de 2027 da UFPA pela Re
 date: "2026-11-12"
 category: "Acadêmico"
 author: "CACC"
-image: "/images/noticias/calendario.png"
+image: "https://ufpa.br/wp-content/uploads/2024/07/calendario-ajustado-2024.jpg"
 source_url: "https://sege.ufpa.br/boletim_interno/downloads/resolucoes/consepe/2026/6115%20Aprova%20o%20Calend%C3%A1rio%20Acad%C3%AAmico%20da%20UFPA%20-%202027.pdf"
 ---
 
