@@ -548,12 +548,11 @@
   }
 }
 /*
- * Discreto porque fica atrás do texto do rodapé. A grade dá a volta de cima para baixo, então essas bordas se apagam
- * para esconder células pulando de um lado para o outro.
+ * A malha surge aos poucos no topo do rodapé. A grade dá a volta de cima para baixo, então isso também esconde as
+ * células que saem por baixo e reaparecem em cima.
  */
 .life-background {
-  opacity: 0.06;
-  mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+  mask-image: linear-gradient(transparent, black 6rem);
 }
 /*
  * O grafo do hero (src/scripts/hero-graph.ts) desce além do hero, por trás da seção seguinte, e se apaga até o fim do

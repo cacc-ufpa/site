@@ -21,7 +21,7 @@ As páginas enviam um bundle pequeno com os scripts de `src/scripts/` e o rotead
 
 ## Fundos animados
 
-Os fundos de canvas (veja [ARCHITECTURE.md](ARCHITECTURE.md)) não podem pesar na rolagem do celular. O grafo do hero desenha no máximo a 30 quadros por segundo e o Jogo da Vida avança em passos de 200 ms; os dois param fora da tela. O grafo só é montado de novo quando o tamanho do hero muda (uns 10 ms com 240 nós no desktop). O enxame de contribuidores fica sempre na tela e se move continuamente, então tem limites próprios:
+Os fundos de canvas (veja [ARCHITECTURE.md](ARCHITECTURE.md)) não podem pesar na rolagem do celular. O grafo do hero desenha no máximo a 30 quadros por segundo e o Jogo da Vida avança em passos de 170 ms; os dois param fora da tela. O grafo só é montado de novo quando o tamanho do hero muda (uns 10 ms com 240 nós no desktop). O enxame de contribuidores fica sempre na tela e se move continuamente, então tem limites próprios:
 
 - desenha no máximo a 30 quadros por segundo, mesmo em telas de 60 ou 120 Hz;
 - o canvas usa no máximo 1,5 pixel físico por pixel CSS, em vez dos 3 de muitos celulares;
