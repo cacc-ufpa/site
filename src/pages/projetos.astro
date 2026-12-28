@@ -12,8 +12,8 @@ const { doMes, outros } = await projetoDoMesEOutros();
 const { submit_project_url, vote_url } = await site();
 // Sem endereço, o botão aparece desativado em vez de sumir, anunciando o formulário antes de ele existir.
 const formLinks = [
-  { label: "Enviar projeto", url: "https://github.com/cacc-ufpa/site/tree/main/content/projetos" },
-  { label: "Votar no próximo", url: "https://github.com/orgs/cacc-ufpa/discussions/categories/polls" },
+  { label: "Enviar projeto", url: submit_project_url },
+  { label: "Votar no próximo", url: vote_url },
 ];
 const formLinkClasses = cn(
   buttonVariants({ variant: "outline", size: "cta" }),
