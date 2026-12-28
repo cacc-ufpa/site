@@ -1,0 +1,51 @@
+---
+import DiscordPreview from "@/components/social/DiscordPreview.astro";
+import GithubPreview from "@/components/social/GithubPreview.astro";
+import InstagramPreview from "@/components/social/InstagramPreview.astro";
+import SocialBlock from "@/components/social/SocialBlock.astro";
+import { site } from "@/lib/collections";
+
+const {
+  instagram_url,
+  github_url,
+  discord_url,
+  instagram_posts,
+  instagram_followers,
+  instagram_following,
+} = await site();
+---
+
+{/* Sem fundo e posicionada, para o grafo do hero passar por trás do conteúdo, e não por cima. */}
+<section class="relative mx-auto grid max-w-7xl gap-12 px-4 py-(--section-y) md:gap-8 md:px-8">
+  <SocialBlock
+    network="instagram"
+    title="Fique por dentro"
+    description="Avisos, eventos e o dia a dia do CACC, direto no seu feed."
+    action="Seguir no Instagram"
+    url={instagram_url}
+  >
+    <InstagramPreview
+      posts={instagram_posts}
+      followers={instagram_followers}
+      following={instagram_following}
+    />
+  </SocialBlock>
+  <SocialBlock
+    network="github"
+    title="Código aberto"
+    description="Os projetos do CACC são públicos, inclusive este site. Leia o código, abra uma issue ou envie um pull request."
+    action="Ver no GitHub"
+    url={github_url}
+  >
+    <GithubPreview />
+  </SocialBlock>
+  <SocialBlock
+    network="discord"
+    title="Converse com a gente"
+    description="Um lugar para tirar dúvidas, trocar material e encontrar gente do curso."
+    action="Entrar no Discord"
+    url={discord_url}
+  >
+    <DiscordPreview />
+  </SocialBlock>
+</section>

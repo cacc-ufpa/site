@@ -4,6 +4,7 @@ import { initDialogs } from "@/scripts/dialogs";
 import { initActiveNavOnNavigation, initHeader } from "@/scripts/header";
 import { initHeroGraph } from "@/scripts/hero-graph";
 import { initLifeBackground } from "@/scripts/life-background";
+import { initSocialPreviews } from "@/scripts/social-previews";
 import { initSpotlight } from "@/scripts/spotlight";
 import { initSwarmBackground } from "@/scripts/swarm-background";
 import { initTabPrefetch } from "@/scripts/tab-prefetch";
@@ -23,6 +24,7 @@ document.addEventListener("astro:page-load", () => {
     initHeroGraph(),
     initLifeBackground(),
     initSwarmBackground(),
+    initSocialPreviews(),
   ];
 });
 

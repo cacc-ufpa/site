@@ -9,6 +9,9 @@ export const buttonVariants = cva(
         default: "bg-accent text-ink shadow hover:bg-accent-hover",
         outline:
           "border border-paper/30 bg-ink shadow-sm hover:bg-muted hover:text-ink",
+        /** Na cor de outra marca: quem usa define `--brand`, uma cor ou um degradê. */
+        brand:
+          "text-white transition-[filter] [background:var(--brand)] hover:brightness-115",
         secondary: "bg-deep text-paper shadow-sm hover:bg-deep/80",
       },
       size: {

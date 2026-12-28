@@ -10,6 +10,7 @@ import FeaturedEvent from "@/components/cards/FeaturedEvent.astro";
 import NewsCard from "@/components/cards/NewsCard.astro";
 import OpportunityCard from "@/components/cards/OpportunityCard.astro";
 import ProjectCard from "@/components/cards/ProjectCard.astro";
+import SocialBlocks from "@/components/social/SocialBlocks.astro";
 import { materialIcon } from "@/components/material-icon";
 import { Mural } from "@/components/mural/Mural";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -144,8 +145,9 @@ const home = new URL("/", Astro.site).href;
     </section>
   )}
 
-  {/* Sem fundo e posicionada, para o grafo do hero passar por trás do conteúdo, e não por cima. */}
-  <section class="relative">
+  <SocialBlocks />
+
+  <section>
     <div class="mx-auto max-w-7xl px-4 py-(--section-y) md:px-8">
       <SectionHeader title="Últimas notícias" href="/noticias" />
       {ultimasNoticias.length ? (
