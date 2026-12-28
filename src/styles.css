@@ -143,10 +143,15 @@
 /*
  * Guiado pela rolagem, então navegadores sem suporte (e quem prefere movimento reduzido) simplesmente mostram o
  * conteúdo.
+ *
+ * Sem o atalho `animation`: na minificação, o Lightning CSS juntaria `animation-timeline` a ele, o que é inválido, e os
+ * navegadores descartariam a animação inteira só em produção.
  */
 @utility reveal {
   @supports (animation-timeline: view()) {
-    animation: reveal ease-out both;
+    animation-name: reveal;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 0% cover 30%;
   }
