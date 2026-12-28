@@ -2,6 +2,7 @@ import { Globe, Mail } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import {
   CodebergIcon,
+  DiscordIcon,
   GithubIcon,
   InstagramIcon,
   LinkedinIcon,
@@ -16,6 +17,8 @@ interface ContactIcon {
 const BY_DOMAIN: Record<string, ContactIcon> = {
   "github.com": { icon: GithubIcon, label: "GitHub" },
   "codeberg.org": { icon: CodebergIcon, label: "Codeberg" },
+  "discord.gg": { icon: DiscordIcon, label: "Discord" },
+  "discord.com": { icon: DiscordIcon, label: "Discord" },
   "linkedin.com": { icon: LinkedinIcon, label: "LinkedIn" },
   "instagram.com": { icon: InstagramIcon, label: "Instagram" },
   "youtube.com": { icon: YoutubeIcon, label: "YouTube" },

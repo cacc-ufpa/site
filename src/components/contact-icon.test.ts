@@ -12,6 +12,13 @@ describe("contactIcon", () => {
     );
   });
 
+  it("reconhece os dois domínios de convite do Discord", () => {
+    expect(contactIcon("https://discord.gg/cacc").label).toBe("Discord");
+    expect(contactIcon("https://discord.com/invite/cacc").label).toBe(
+      "Discord",
+    );
+  });
+
   it("trata links de e-mail como e-mail", () => {
     expect(contactIcon("mailto:ana@exemplo.com").label).toBe("E-mail");
     expect(contactIcon("MAILTO:ana@exemplo.com").label).toBe("E-mail");

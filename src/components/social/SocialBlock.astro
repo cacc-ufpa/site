@@ -1,0 +1,85 @@
+---
+import { ArrowUpRight } from "lucide-react";
+import DecodeText from "@/components/DecodeText.astro";
+import {
+  DiscordIcon,
+  GithubIcon,
+  InstagramIcon,
+} from "@/components/brand-icons";
+import {
+  DiscordWordmark,
+  GithubWordmark,
+  InstagramWordmark,
+} from "@/components/brand-wordmarks";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
+
+/**
+ * Logotipo e cor de cada rede; a cor vai para o botão e para o fundo do preview (`--brand`). O branco e o preto da marca do GitHub sumiriam entre os botões do site, então o
+ * dele usa o verde dos botões principais do próprio GitHub. No degradê do Instagram, o laranja fica quase todo depois
+ * da borda, porque o texto branco não teria contraste sobre ele.
+ */
+const NETWORKS = {
+  instagram: {
+    name: "Instagram",
+    icon: InstagramIcon,
+    wordmark: InstagramWordmark,
+    brand:
+      "linear-gradient(45deg, #4f5bd5, #962fbf 40%, #d62976 85%, #fa7e1e 140%)",
+  },
+  github: {
+    name: "GitHub",
+    icon: GithubIcon,
+    wordmark: GithubWordmark,
+    brand: "#238636",
+  },
+  discord: {
+    name: "Discord",
+    icon: DiscordIcon,
+    wordmark: DiscordWordmark,
+    brand: "#5865f2",
+  },
+};
+
+/** Uma rede social: texto e botão de um lado e, no slot, o preview do outro. Os lados se alternam a cada bloco. */
+interface Props {
+  network: keyof typeof NETWORKS;
+  title: string;
+  description: string;
+  action: string;
+  url: string;
+}
+const { network, title, description, action, url } = Astro.props;
+const { name, icon: Icon, wordmark: Wordmark, brand } = NETWORKS[network];
+const buttonClasses = cn(
+  buttonVariants({ variant: "brand", size: "cta" }),
+  "mt-5 disabled:opacity-70",
+);
+---
+
+<div
+  class="group/block reveal grid items-center gap-6 md:grid-cols-2 md:gap-12"
+  style={{ "--brand": brand }}
+>
+  <div class="md:group-even/block:order-last">
+    <p class="flex items-center gap-3">
+      <Icon aria-hidden="true" className="size-7" />
+      <Wordmark role="img" aria-label={name} className="h-4.5" />
+    </p>
+    <h2 class="display mt-5 text-display-md">
+      <DecodeText text={title} />
+    </h2>
+    <p class="mt-3 max-w-xl text-balance text-paper/70">{description}</p>
+    {/* Sem endereço, o botão aparece desativado em vez de sumir, anunciando a rede antes de ela existir. */}
+    {url ? (
+      <a href={url} target="_blank" rel="noreferrer" class={buttonClasses}>
+        {action} <ArrowUpRight aria-hidden="true" />
+      </a>
+    ) : (
+      <button type="button" disabled class={buttonClasses}>
+        Em breve
+      </button>
+    )}
+  </div>
+  <slot />
+</div>

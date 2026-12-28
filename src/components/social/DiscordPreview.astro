@@ -1,0 +1,123 @@
+---
+import { CirclePlus, Hash, Megaphone, Smile } from "lucide-react";
+import { DiscordIcon } from "@/components/brand-icons";
+import SocialPreview from "@/components/social/SocialPreview.astro";
+
+// As cores deste arquivo são as do tema escuro do Discord, lidas do CSS do aplicativo web. A janela é uma versão
+// simplificada de propósito: só os canais e a conversa, sem a barra de servidores nem o painel do usuário.
+
+const CHANNELS = [
+  { name: "geral", icon: Hash },
+  { name: "avisos", icon: Megaphone },
+  { name: "dúvidas", icon: Hash },
+  { name: "projetos", icon: Hash },
+  { name: "eventos", icon: Hash },
+];
+const OPEN_CHANNEL = "dúvidas";
+
+/** `avatar` é a cor do avatar padrão do Discord, e `role`, a do cargo, que pinta o nome. */
+const VETERANO = {
+  name: "veterano",
+  avatar: "bg-[#5865f2]",
+  role: "text-[#3498db]",
+};
+const CALOURO = {
+  name: "calouro",
+  avatar: "bg-[#3ba55c]",
+  role: "text-[#fbfbfb]",
+};
+
+const MESSAGES = [
+  { author: CALOURO, time: "14:32", text: "Alguém tem material de Cálculo 1?" },
+  {
+    author: VETERANO,
+    time: "14:35",
+    text: "Tem na Biblioteca do site do CACC!",
+  },
+  { author: CALOURO, time: "14:36", text: "Salvou demais, valeu!" },
+];
+---
+
+<SocialPreview>
+  <div class="flex h-full bg-[#121214] text-[0.625rem] leading-[1.4] text-[#efeff1] @md:text-[0.6875rem]">
+    <div class="w-22 shrink-0 @md:w-34">
+      <p class="flex h-8 items-center border-b border-[#97979f]/12 px-2 font-bold text-[#fbfbfb] @md:px-3 @md:text-xs">
+        CACC
+      </p>
+      <ul class="px-1 pt-2 @md:px-1.5">
+        {CHANNELS.map(({ name, icon: Icon }) => (
+          <li
+            class:list={[
+              "flex h-5.5 items-center gap-1 rounded-md px-1.5",
+              name === OPEN_CHANNEL
+                ? "bg-[#97979f]/20 text-[#fbfbfb]"
+                : "text-[#81828a] hover:bg-[#97979f]/12 hover:text-[#efeff1]",
+            ]}
+          >
+            <Icon className="size-3 shrink-0" />
+            {name}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col border-l border-[#97979f]/12 bg-[#1a1a1e]">
+      <p class="flex h-8 shrink-0 items-center gap-1 border-b border-[#97979f]/12 px-2.5 font-bold text-[#fbfbfb] @md:px-3 @md:text-xs">
+        <Hash className="size-3.5 text-[#81828a]" />
+        {OPEN_CHANNEL}
+      </p>
+      <ul class="flex min-h-0 flex-1 flex-col justify-end overflow-hidden pb-1.5">
+        {MESSAGES.map(({ author, time, text }, i) => (
+          <li
+            class:list={[
+              "mt-1 flex gap-2 px-2.5 py-0.5 hover:bg-[#97979f]/8 @md:gap-2.5 @md:px-3",
+              `social-message-${i + 1}`,
+            ]}
+          >
+            <span
+              class:list={[
+                "mt-0.5 grid size-6.5 shrink-0 place-items-center rounded-full text-white",
+                author.avatar,
+              ]}
+            >
+              <DiscordIcon className="size-3.5" />
+            </span>
+            <span class="min-w-0">
+              <span class="flex items-baseline gap-1.5">
+                <span class:list={["font-bold", author.role]}>
+                  {author.name}
+                </span>
+                <span class="text-[0.5rem] text-[#96979e]">{time}</span>
+              </span>
+              <span class="block">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="mx-2 flex h-7.5 shrink-0 items-center gap-1.5 rounded-lg border border-[#97979f]/12 bg-[#222327] px-2 text-[#81828a]">
+        <CirclePlus className="size-3.5 shrink-0 text-[#abacb2]" />
+        <span class="flex-1 truncate">Conversar em #{OPEN_CHANNEL}</span>
+        <Smile className="size-3.5 shrink-0 text-[#abacb2]" />
+      </p>
+      <div class="grid h-4.5 shrink-0 items-center px-2.5 text-[0.5625rem] @md:px-3">
+        {MESSAGES.slice(1).map(({ author }, i) => (
+          <p
+            class:list={[
+              "social-typing col-start-1 row-start-1 flex items-center gap-1",
+              `social-typing-${i + 2}`,
+            ]}
+          >
+            <span class="flex gap-0.5">
+              <span class="social-dot" />
+              <span class="social-dot" />
+              <span class="social-dot" />
+            </span>
+            <span>
+              <b>{author.name}</b> está digitando…
+            </span>
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+</SocialPreview>

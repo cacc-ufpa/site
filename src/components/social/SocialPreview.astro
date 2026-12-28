@@ -1,0 +1,18 @@
+---
+/**
+ * Moldura dos previews das redes: uma janela que sangra pela direita e por baixo de um fundo quadriculado. É só
+ * ilustração, então leitores de tela a ignoram; o botão do bloco já leva à rede. As animações de dentro rodam enquanto
+ * ela está na tela (src/scripts/social-previews.ts).
+ */
+---
+
+<div
+  data-social-preview
+  aria-hidden="true"
+  class="social-preview card-spotlight h-60 overflow-hidden select-none md:h-64"
+>
+  <div class="grid-paper absolute inset-0 text-paper"></div>
+  <div class="@container absolute top-6 right-0 bottom-0 left-6 overflow-hidden border-t border-l border-border bg-ink shadow-2xl md:top-8 md:left-8">
+    <slot />
+  </div>
+</div>

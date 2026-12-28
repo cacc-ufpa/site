@@ -1,0 +1,86 @@
+---
+import { BookMarked } from "lucide-react";
+import { GithubIcon } from "@/components/brand-icons";
+import SocialPreview from "@/components/social/SocialPreview.astro";
+import { seededRandom } from "@/scripts/graph-3d";
+
+const REPOSITORIES = [
+  { name: "site", description: "Eventos, projetos e tudo do curso" },
+  { name: "beacon", description: "Git como um diário de estudo" },
+  { name: "esp32-sensor", description: "Sensor de presença do CA" },
+];
+
+// As cores deste arquivo são as do tema escuro do GitHub (@primer/primitives); as do gráfico ficam em `styles.css`.
+
+/** Um ano, em semanas, como no GitHub. */
+const COLS = 53;
+const ROWS = 7;
+const CELL_PX = 10;
+const DOT_PX = 8;
+
+/**
+ * O gráfico de contribuições é decorativo, sorteado com semente fixa. As semanas oscilam entre calmas e movimentadas e
+ * os fins de semana (primeira e última linhas) são mais vazios, para não parecer ruído uniforme.
+ */
+const random = seededRandom(2026);
+/** De 0, um dia sem contribuições, a 4, um dos dias com mais. */
+const cellLevel = (col: number, row: number) => {
+  const week = 0.55 + 0.35 * Math.sin(col / 3.5) * Math.cos(col / 9);
+  const activity = week * (row % (ROWS - 1) === 0 ? 0.6 : 1);
+  if (random() > activity) return 0;
+  return Math.min(4, 1 + Math.floor(random() * activity * 5.2));
+};
+const columns = Array.from({ length: COLS }, (_, col) =>
+  Array.from({ length: ROWS }, (_, row) => cellLevel(col, row)),
+);
+---
+
+<SocialPreview>
+  <div class="h-full bg-[#0d1117] text-[#f0f6fc]">
+    <p class="flex items-center gap-2 px-4 pt-3 text-sm font-bold">
+      <GithubIcon className="size-4" /> cacc-ufpa
+    </p>
+    <svg
+      width={COLS * CELL_PX}
+      height={ROWS * CELL_PX}
+      class="my-3 ml-4 max-w-none"
+    >
+      <pattern
+        id="github-empty-cells"
+        width={CELL_PX}
+        height={CELL_PX}
+        patternUnits="userSpaceOnUse"
+      >
+        <rect width={DOT_PX} height={DOT_PX} class="fill-[#151b23]" />
+      </pattern>
+      <rect width="100%" height="100%" fill="url(#github-empty-cells)" />
+      {columns.map((levels, col) => (
+        <g class="social-commits" style={`animation-delay: ${col * 30}ms`}>
+          {levels.map((level, row) => (
+            <rect
+              data-level={level}
+              x={col * CELL_PX}
+              y={row * CELL_PX}
+              width={DOT_PX}
+              height={DOT_PX}
+            />
+          ))}
+        </g>
+      ))}
+    </svg>
+    <ul>
+      {REPOSITORIES.map(({ name, description }, i) => (
+        <li
+          class="social-repository group/repository flex items-center gap-2 border-t border-[#3d444d] px-4 py-2 text-xs whitespace-nowrap hover:bg-[#151b23]"
+          style={`animation-delay: ${i * 250}ms`}
+        >
+          <BookMarked className="size-3.5 shrink-0 text-[#9198a1]" />
+          <span class="font-bold text-[#4493f8] group-hover/repository:underline">
+            {name}
+          </span>
+          <span class="truncate text-[#9198a1]">{description}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</SocialPreview>

@@ -548,12 +548,11 @@
   }
 }
 /*
- * Discreto porque fica atrás do texto do rodapé. A grade dá a volta de cima para baixo, então essas bordas se apagam
- * para esconder células pulando de um lado para o outro.
+ * A malha surge aos poucos no topo do rodapé. A grade dá a volta de cima para baixo, então isso também esconde as
+ * células que saem por baixo e reaparecem em cima.
  */
 .life-background {
-  opacity: 0.06;
-  mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+  mask-image: linear-gradient(transparent, black 6rem);
 }
 /*
  * O grafo do hero (src/scripts/hero-graph.ts) desce além do hero, por trás da seção seguinte, e se apaga até o fim do
@@ -563,6 +562,225 @@
   --overflow: 24rem;
   height: calc(100% + var(--overflow));
   mask-image: linear-gradient(black calc(100% - var(--overflow)), transparent);
+}
+/*
+ * Previews das redes sociais na página inicial. As animações só existem enquanto o preview está na tela
+ * (`data-playing`, em src/scripts/social-previews.ts). Sem elas, o estado de base já é a cena completa: é o que aparece
+ * sem JavaScript e com movimento reduzido.
+ */
+.social-preview {
+  --scene: 12s;
+  --spot-color: var(--brand);
+  /* `--brand` pode ser uma cor ou um degradê, então ela é escurecida por uma camada por cima, e não por color-mix. */
+  background:
+    radial-gradient(
+      circle at var(--spot-x) var(--spot-y),
+      color-mix(in oklab, var(--color-ink) 15%, transparent),
+      var(--color-ink)
+    ),
+    var(--brand);
+}
+/*
+ * O brilho segue o mouse pelo mesmo mecanismo do `card-spotlight` e, sem ele, descansa no canto. O `!important` vence a
+ * última posição, que src/scripts/spotlight.ts deixa no atributo `style`.
+ */
+.social-preview:not(:hover) {
+  --spot-x: 0% !important;
+  --spot-y: 0% !important;
+  transition-duration: 0.6s;
+}
+.social-like,
+.social-typing {
+  opacity: 0;
+}
+.social-dot {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+/* Tons do gráfico de contribuições do GitHub no tema escuro. */
+.social-commits > rect {
+  &[data-level="0"] {
+    fill: #151b23;
+  }
+  &[data-level="1"] {
+    fill: #033a16;
+  }
+  &[data-level="2"] {
+    fill: #196c2e;
+  }
+  &[data-level="3"] {
+    fill: #2ea043;
+  }
+  &[data-level="4"] {
+    fill: #56d364;
+  }
+  &:hover {
+    stroke: #f0f6fc;
+  }
+}
+.social-preview[data-playing] {
+  & .social-profile {
+    animation: social-scroll var(--scene) ease-in-out infinite;
+  }
+  & .social-like {
+    animation: social-like var(--scene) ease-out infinite both;
+  }
+  & .social-commits {
+    animation: social-commits var(--scene) ease-out infinite both;
+  }
+  & .social-repository {
+    animation: social-enter var(--scene) ease-out infinite both;
+  }
+  & .social-message-1 {
+    animation: social-message-1 var(--scene) ease-out infinite both;
+  }
+  & .social-message-2 {
+    animation: social-message-2 var(--scene) ease-out infinite both;
+  }
+  & .social-message-3 {
+    animation: social-message-3 var(--scene) ease-out infinite both;
+  }
+  & .social-typing-2 {
+    animation: social-typing-2 var(--scene) linear infinite both;
+  }
+  & .social-typing-3 {
+    animation: social-typing-3 var(--scene) linear infinite both;
+  }
+  & .social-dot {
+    animation: social-dot 1s ease-in-out infinite;
+  }
+  & .social-dot:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  & .social-dot:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+@keyframes social-scroll {
+  0%,
+  18%,
+  100% {
+    translate: 0;
+  }
+  58%,
+  90% {
+    translate: 0 calc(100cqh - 100%);
+  }
+}
+/* A curtida acontece com a rolagem parada no fim da grade. */
+@keyframes social-like {
+  0%,
+  63% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  66% {
+    opacity: 1;
+    scale: 1.2;
+  }
+  68%,
+  76% {
+    opacity: 1;
+    scale: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes social-commits {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  92% {
+    opacity: 1;
+  }
+}
+@keyframes social-enter {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  5%,
+  94% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+/* Uma animação por mensagem, e não uma só com atrasos: as três precisam sumir juntas no fim da cena. */
+@keyframes social-message-1 {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  4%,
+  96% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes social-message-2 {
+  0%,
+  26%,
+  100% {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  30%,
+  96% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes social-message-3 {
+  0%,
+  52%,
+  100% {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  56%,
+  96% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+/* Quem digita aparece logo antes da própria mensagem. */
+@keyframes social-typing-2 {
+  0%,
+  10%,
+  27%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes social-typing-3 {
+  0%,
+  36%,
+  53%,
+  100% {
+    opacity: 0;
+  }
+  38%,
+  51% {
+    opacity: 1;
+  }
+}
+@keyframes social-dot {
+  50% {
+    opacity: 0.2;
+  }
 }
 .placeholder-art {
   background-image: var(--project-gradient);

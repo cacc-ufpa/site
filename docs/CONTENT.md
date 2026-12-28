@@ -39,7 +39,7 @@ Este manual documenta o **comportamento implementado no código**: os campos ace
 | **Oportunidades** `/oportunidades`   | `content/oportunidades/*.md`                                                                  | Categoria, situação e filtro de inscrições abertas. Cartões abrem `url` externa; não há página interna.                                              |
 | **Notícias** `/noticias` e detalhe   | `content/noticias/*.md`                                                                       | Categoria, data e as 3 mais recentes na home.                                                                                                        |
 | **Avisos** (faixa da home)           | `content/avisos/*.md`                                                                         | Somente o aviso mais recente aparece em destaque.                                                                                                    |
-| **Configuração do site**             | `content/site.md`                                                                             | WhatsApp padrão, votação do projeto do mês e período da gestão.                                                                                      |
+| **Configuração do site**             | `content/site.md`                                                                             | WhatsApp padrão, votação do projeto do mês, redes sociais e período da gestão.                                                                       |
 
 ## 3. Eventos — `content/eventos/`
 
@@ -88,7 +88,7 @@ Modelo: `content/contribuidores/modelo.md.example`. Um arquivo por pessoa que co
 - `name`: nome exibido; `bio`: descrição curta, opcional; `photo`: foto (caminho em `public/` ou URL, como `https://github.com/usuario.png`); vazio usa a arte padrão.
 - `work`: as principais contribuições, em texto corrido.
 - Em `bio` e `work`, um trecho entre `**` aparece em negrito (`**cibersegurança**`) e um entre `_`, em itálico (`_Particle Swarm Optimization_`); os dois podem se combinar (`**_Evolutionary Algorithms_ (EA)**`). Nenhuma outra marcação de Markdown é interpretada.
-- `links`: lista de endereços (`https://...` ou `mailto:`), sem rótulo. Cada um vira um ícone clicável escolhido pelo domínio: GitHub, Codeberg, LinkedIn, Instagram, YouTube e e-mail têm ícone próprio; qualquer outro endereço aparece como site pessoal.
+- `links`: lista de endereços (`https://...` ou `mailto:`), sem rótulo. Cada um vira um ícone clicável escolhido pelo domínio: GitHub, Codeberg, LinkedIn, Instagram, YouTube, Discord e e-mail têm ícone próprio; qualquer outro endereço aparece como site pessoal.
 - `highlight: true` marca um contribuidor principal: o card vai para o topo, em largura total e com o visual do projeto do mês. Os demais aparecem em duas colunas. Nos dois, a foto fica à esquerda, e no celular passa para cima do texto. Cada grupo é ordenado pelo nome.
 - O corpo Markdown não é exibido.
 
@@ -194,6 +194,9 @@ Um arquivo único: **modifique o existente**, não crie outro.
 - `submit_project_url`: endereço do formulário para estudantes enviarem um projeto à vitrine.
 - `vote_url`: endereço do formulário de votação do projeto do mês.
 - Os dois botões aparecem sempre em `/projetos`; com o campo vazio, o botão fica desativado.
+- `instagram_url`, `github_url`, `discord_url`: endereços das redes do CACC, usados nos blocos abaixo do hero da home e nos ícones do rodapé. Com o campo vazio, o botão do bloco aparece como **Em breve**, desativado, e o ícone some do rodapé.
+- `instagram_followers`, `instagram_following`: números mostrados no preview do Instagram, atualizados à mão; vazios, somem.
+- `instagram_posts`: imagens da grade no preview do Instagram, em ordem. Use 3, 6 ou outro múltiplo de 3, para as fileiras ficarem completas; o build falha com outra quantidade. Guarde-as em `public/images/instagram/`, na proporção 3:4 da grade do Instagram e com cerca de 480 × 640 px: elas aparecem como miniaturas logo no topo da home, onde um cartaz grande pesaria na primeira visita.
 - `gestao_periodo`: período da gestão exibido no rodapé (ex.: `"2026 — 2027"`).
 - A home (hero e composição gráfica) é controlada em `src/pages/index.astro`. **Não existe um Markdown genérico que altera o layout da página inicial**.
 

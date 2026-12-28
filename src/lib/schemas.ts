@@ -224,6 +224,17 @@ export const siteSchema = z.object({
   whatsapp: text,
   submit_project_url: externalUrl,
   vote_url: externalUrl,
+  instagram_url: externalUrl,
+  github_url: externalUrl,
+  discord_url: externalUrl,
+  instagram_followers: text,
+  instagram_following: text,
+  // A grade do preview tem três colunas, e uma fileira incompleta deixaria um buraco.
+  instagram_posts: z
+    .array(image)
+    .refine((posts) => posts.length > 0 && posts.length % 3 === 0, {
+      message: "Use 3, 6 ou outro múltiplo de 3 imagens.",
+    }),
   gestao_periodo: text,
 });
 

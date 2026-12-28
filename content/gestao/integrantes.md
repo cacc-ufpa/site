@@ -61,18 +61,18 @@ members:
     role: "Vice-Diretor de Planejamento"
     bio: "Auxilia na organização e execução do planejamento, acompanhando projetos, iniciativas acadêmicas e parcerias."
     photo: "/images/gestao/mateus.jpg"
-    links: 
-    - "https://codeberg.org/seruna"
-    - "https://www.youtube.com/@seruna2"
-    - "https://conibyo.org/"
+    links:
+      - "https://codeberg.org/seruna"
+      - "https://www.youtube.com/@seruna2"
+      - "https://conibyo.org/"
 
   - name: "Mateus Brito"
     role: "Diretor de Cultura e Lazer"
     bio: "Coordena atividades culturais, esportivas e recreativas, promovendo eventos e a integração da comunidade acadêmica."
     photo: "/images/gestao/mateusB.jpg"
-    links: 
-    - "https://www.instagram.com/mateus.dantaas?cnvx=eXJ1ZHBwODY3bGo2"
-    - "https://www.linkedin.com/in/mateus-dantas-646959443?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+    links:
+      - "https://www.instagram.com/mateus.dantaas?cnvx=eXJ1ZHBwODY3bGo2"
+      - "https://www.linkedin.com/in/mateus-dantas-646959443?utm_source=share_via&utm_content=profile&utm_medium=member_android"
 
   - name: "Yulle Oliveira"
     role: "Vice-Diretora de Cultura e Lazer"

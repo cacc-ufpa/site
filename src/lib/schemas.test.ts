@@ -7,6 +7,7 @@ import {
   gestaoSchema,
   isoDate,
   oportunidadeSchema,
+  siteSchema,
 } from "@/lib/schemas";
 
 /** Os campos que uma validação rejeitou, por caminho. */
@@ -104,6 +105,18 @@ describe("gestaoSchema", () => {
       members: [{ name: "Ana", links: ["mailto:a@b.c"] }],
     });
     expect(parsed.members[0]?.links).toEqual(["mailto:a@b.c"]);
+  });
+});
+
+describe("siteSchema", () => {
+  const post = "/images/eventos/aws.jpg";
+
+  it("só aceita posts do Instagram que completam as fileiras do preview", () => {
+    const parse = (count: number) =>
+      siteSchema.safeParse({ instagram_posts: Array(count).fill(post) })
+        .success;
+    expect([3, 6].every(parse)).toBe(true);
+    expect([0, 4, 7].some(parse)).toBe(false);
   });
 });
 

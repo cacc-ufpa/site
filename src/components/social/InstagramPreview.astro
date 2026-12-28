@@ -1,0 +1,117 @@
+---
+import {
+  GraduationCap,
+  Grid3x3,
+  Heart,
+  PartyPopper,
+  SquarePlay,
+  SquareUser,
+  Ticket,
+} from "lucide-react";
+import { InstagramWordmark } from "@/components/brand-wordmarks";
+import SocialPreview from "@/components/social/SocialPreview.astro";
+
+/** O perfil do CACC como o Instagram o mostra no tema escuro, em miniatura, rolando do topo até os posts. */
+interface Props {
+  posts: string[];
+  followers: string;
+  following: string;
+}
+const { posts, followers, following } = Astro.props;
+
+// As cores deste arquivo são as do tema escuro do Instagram na web.
+const stats = [
+  { count: followers, label: "seguidores" },
+  { count: following, label: "seguindo" },
+].filter(({ count }) => count);
+const BIO = [
+  "📚 Sob gestão da Chapa Linus Torvalds",
+  "💻 Faculdade de Computação | FACOMP",
+  "📍 Universidade Federal do Pará | UFPA - Belém",
+];
+const HIGHLIGHTS = [
+  { icon: Ticket, name: "Rifa" },
+  { icon: GraduationCap, name: "Nivelamento" },
+  { icon: PartyPopper, name: "SeCal 2025" },
+];
+/** O post do meio da última fileira, a que aparece no fim da rolagem. */
+const likedPost = posts.length - 2;
+---
+
+<SocialPreview>
+  <div class="flex h-full flex-col bg-[#0c1014] text-[0.625rem] leading-[1.4] text-[#f5f5f5]">
+    <div class="shrink-0 border-b border-[#262626] px-4 py-2.5">
+      <InstagramWordmark className="h-2.5" />
+    </div>
+    {/* `container-type: size` dá a altura visível à animação, que rola até o fim da grade. */}
+    <div class="min-h-0 flex-1 overflow-hidden [container-type:size]">
+      <div class="social-profile">
+        <div class="flex items-center gap-4 px-4 pt-4 @lg:gap-10 @lg:px-10">
+          <img
+            src="/favicon-512x512.png"
+            alt=""
+            width="512"
+            height="512"
+            loading="lazy"
+            class="size-16 shrink-0 rounded-full bg-[#2e1a47] object-contain p-1.5 @lg:size-24 @lg:p-2.5"
+          />
+          <div class="min-w-0">
+            <p class="text-xs">cacc.ufpa</p>
+            {stats.length > 0 && (
+              <p class="mt-1 flex gap-4 text-[#a8a8a8]">
+                {stats.map(({ count, label }) => (
+                  <span>
+                    <span class="font-bold text-[#f5f5f5]">{count}</span>{" "}
+                    {label}
+                  </span>
+                ))}
+              </p>
+            )}
+            <p class="mt-1.5 truncate font-bold">
+              Centro Acadêmico de Ciência da Computação
+            </p>
+            {BIO.map((line) => (
+              <p class="truncate">{line}</p>
+            ))}
+          </div>
+        </div>
+        <ul class="mt-4 flex gap-5 px-4 @lg:px-10">
+          {HIGHLIGHTS.map(({ icon: Icon, name }) => (
+            <li class="flex w-14 flex-col items-center gap-1 font-bold whitespace-nowrap">
+              <span class="grid size-11 place-items-center rounded-full border-2 border-[#262626] bg-[#0c1014] p-0.5">
+                <span class="grid size-full place-items-center rounded-full bg-[#2e1a47]">
+                  <Icon className="size-4" />
+                </span>
+              </span>
+              {name}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-4 grid grid-cols-3 justify-items-center border-b border-[#262626] text-[#a8a8a8]">
+          <span class="border-b border-[#f5f5f5] px-3 pb-2 text-[#f5f5f5]">
+            <Grid3x3 className="size-3.5" />
+          </span>
+          <SquarePlay className="size-3.5" />
+          <SquareUser className="size-3.5" />
+        </div>
+        <ul class="grid grid-cols-3 gap-px">
+          {posts.map((post, i) => (
+            <li class="group/post relative aspect-3/4 bg-[#262626]">
+              <img
+                src={post}
+                alt=""
+                loading="lazy"
+                class="size-full object-cover"
+              />
+              <span class="absolute inset-0 grid place-items-center transition-colors group-hover/post:bg-black/40">
+                {i === likedPost && (
+                  <Heart className="social-like size-12 fill-[#ff3040] text-[#ff3040]" />
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</SocialPreview>

@@ -1,4 +1,5 @@
 ---
+import ContactLinks from "@/components/ContactLinks.astro";
 import { site } from "@/lib/collections";
 
 /**
@@ -8,7 +9,8 @@ interface Props {
   transparent?: boolean;
 }
 const { transparent = false } = Astro.props;
-const { gestao_periodo } = await site();
+const { gestao_periodo, instagram_url, github_url, discord_url } = await site();
+const socialUrls = [instagram_url, github_url, discord_url].filter(Boolean);
 ---
 
 <footer
@@ -44,6 +46,7 @@ const { gestao_periodo } = await site();
       <p class="mt-2 text-xs text-paper/50">
         Gestão Linus Torvalds {gestao_periodo}
       </p>
+      <ContactLinks urls={socialUrls} class="mt-2" />
     </div>
     <a
       href="https://ufpa.br"
